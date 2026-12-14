@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English Grammar Practice Hub for ESL Learners</title>
+<style>
+:root {
+  --ink: #172033;
+  --muted: #5b6475;
+  --line: #dce2eb;
+  --bg: #f4f7fb;
+  --blue: #2457c5;
+  --blue-light: #eaf0ff;
+  --green: #147a48;
+  --green-bg: #e8f7ef;
+  --amber: #9a5b00;
+  --amber-bg: #fff6e5;
+  --purple: #6b21a8;
+  --purple-bg: #f3e8ff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.6 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+main {
+  max-width: 1060px;
+  margin: 28px auto;
+  padding: 0 18px 40px;
+}
+.hero {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 32px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 20px rgba(27, 49, 80, 0.05);
+}
+.kicker {
+  color: var(--blue);
+  font-size: 0.82rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+h1 {
+  font-size: clamp(1.75rem, 4vw, 2.4rem);
+  line-height: 1.2;
+  margin: 0 0 12px;
+}
+.lead {
+  color: var(--muted);
+  font-size: 1.05rem;
+  max-width: 760px;
+  margin: 0 0 22px;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.filter-btn {
+  border: 1px solid var(--line);
+  background: #f8fafd;
+  color: var(--ink);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font: 600 0.9rem inherit;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.filter-btn:hover {
+  border-color: var(--blue);
+}
+.filter-btn.active {
+  background: var(--blue);
+  color: white;
+  border-color: var(--blue);
+}
+.search-box {
+  position: relative;
+  min-width: 240px;
+  flex: 1;
+  max-width: 320px;
+}
+.search-box input {
+  width: 100%;
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font: 0.95rem inherit;
+  color: var(--ink);
+  background: #f8fafd;
+}
+.search-box input:focus {
+  outline: none;
+  border-color: var(--blue);
+  background: white;
+}
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 28px 0 14px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.section-header h2 {
+  font-size: 1.3rem;
+  margin: 0;
+}
+.section-header span {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+  gap: 16px;
+}
+.card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  box-shadow: 0 2px 10px rgba(27, 49, 80, 0.03);
+}
+.card:hover {
+  transform: translateY(-2px);
+  border-color: var(--blue);
+  box-shadow: 0 8px 22px rgba(36, 87, 197, 0.1);
+}
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.badge {
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.badge.core { background: var(--blue-light); color: var(--blue); }
+.badge.structure { background: var(--green-bg); color: var(--green); }
+.badge.vocab { background: var(--amber-bg); color: var(--amber); }
+.badge.bonus { background: var(--purple-bg); color: var(--purple); }
+.level-tag {
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+.card h3 {
+  font-size: 1.15rem;
+  margin: 0 0 6px;
+  color: var(--ink);
+}
+.card p {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+.example {
+  background: #f6f8fc;
+  border-left: 3px solid var(--blue);
+  padding: 7px 10px;
+  border-radius: 0 6px 6px 0;
+  font-size: 0.86rem;
+  color: #2c374e;
+  margin-bottom: 16px;
+}
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid #eef2f7;
+  font-size: 0.88rem;
+  font-weight: 650;
+  color: var(--blue);
+}
+.file-hint {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--muted);
+  background: #f1f4f9;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+.tips-box {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+  margin-top: 32px;
+}
+.tips-box h2 {
+  margin: 0 0 12px;
+  font-size: 1.2rem;
+}
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.tip {
+  background: #f8fafd;
+  border-radius: 10px;
+  padding: 14px;
+}
+.tip strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink);
+}
+.tip span {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.88rem;
+  margin-top: 28px;
+}
+.hidden { display: none !important; }
+@media (max-width: 600px) {
+  .hero { padding: 22px; }
+  .search-box { max-width: 100%; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div class="kicker">ESL English Grammar Practice</div>
+    <h1>Interactive Grammar Quizzes</h1>
+    <p class="lead">Choose a topic below to practice everyday and academic English. Each quiz includes clear explanations, practical examples, and instant feedback to help you build confidence step by step.</p>
+    <div class="controls">
+      <div class="filters" role="group" aria-label="Filter quizzes by category">
+        <button class="filter-btn active" data-filter="all">All Topics (22)</button>
+        <button class="filter-btn" data-filter="core">Parts of Speech &amp; Verbs</button>
+        <button class="filter-btn" data-filter="structure">Sentences &amp; Punctuation</button>
+        <button class="filter-btn" data-filter="vocab">Expressions &amp; Usage</button>
+        <button class="filter-btn" data-filter="bonus">Essential ESL Topics</button>
+      </div>
+      <div class="search-box">
+        <input type="search" id="searchInput" placeholder="Search a grammar topic..." aria-label="Search a grammar topic">
+      </div>
+    </div>
+  </header>
+
+  <div class="section-header">
+    <h2>Select a Quiz Topic</h2>
+    <span id="countLabel">Showing all 22 quizzes</span>
+  </div>
+
+  <section class="grid" id="quizGrid">
+    <!-- 1. Articles -->
+    <a class="card" href="articles_quiz.html" data-category="core" data-keywords="articles a an the zero definite indefinite">
+      <div>
+        <div class="card-top">
+          <span class="badge core">Parts of Speech</span>
+          <span class="level-tag">Beginner – Intermediate</span>
+        </div>
+        <h3>Articles (A, An, The)</h3>
+        <p>Learn when to use indefinite articles, the definite article, or no article at all.</p>
+        <div class="example">Example: She bought <strong>an</strong> umbrella and <strong>the</strong> blue coat.</div>
+      </div>
+      <div class="card-footer">
+        <span>Start Quiz &rarr;</span>
+        <span class="file-hint">articles_quiz.html</span>
+      </div>
+    </a>
+
+    <!-- 2. Irregular Verbs -->
+    <a class="card" href="irregular_verbs_adaptive_quiz.html" data-category="core" data-keywords="irregular verbs v1 v2 v3 past simple participle">
+      <div>
+        <div class="card-top">
+          <span class="badge core">Verbs</span>
+          <span class="level-tag">All Levels (Adaptive)</span>
+        </div>
+        <h3>Irregular Verbs</h3>
+        <p>Master base forms, past simple, and past participles with adaptive questions and a V1–V5 chart.</p>
+        <div class="example">Example: go &rarr; <strong>went</strong> &rarr; <strong>gone</strong></div>
+      </div>
+      <div class="card-footer">
+        <span>Start Quiz &rarr;</span>
+        <span class="file-hint">irregular_verbs_adaptive_quiz.html</span>
+      </div>
+    </a>
+
+    <!-- 3. Tenses -->
+    <a class="card" href="tenses_quiz.html" data-category="core" data-keywords="tenses present past future continuous perfect simple">
+      <div>
+        <div class="card-top">
+          <span class="badge core">Verbs</span>
+          <span class="level-tag">Beginner – Advanced</span>
+        </div>
+        <h3>Verb Tenses</h3>
+        <p>Practice simple, continuous, and perfect tenses across past, present, and future time.</p>
+        <div class="example">Example: They <strong>have lived</strong> here since 2020.</div>
+      </div>
+      <div class="card-footer">
+        <span>Start Quiz &rarr;</span>
+        <span class="file-hint">tenses_quiz.html</span>
+      </div>
+    </a>
+
+    <!-- 4. Adjectives -->
+    <a class="card" href="adjectives_quiz.html" data-category="core" data-keywords="adjectives comparative superlative order -ed -ing">
+      <div>
+        <div class="card-top">
+          <span class="badge core">Parts of Speech</span>
+          <span class="level-tag">Beginner – Intermediate</span>
+        </div>
+        <h3>Adjectives</h3>
+        <p>Practice describing nouns, adjective order, -ed/-ing endings, and comparatives/superlatives.</p>
+        <div class="example">Example: This book is <strong>more interesting</strong> than the movie.</div>
+      </div>
+      <div class="card-footer">
+        <span>Start Quiz &rarr;</span>
+        <span class="file-hint">adjectives_quiz.html</span>
+      </div>
+    </a>
+
+    <!-- 5. Adverbs -->
+    <a class="card" href="adverbs_quiz.html" data-category="core" data-keywords="adverbs frequency manner degree placement">
+      <div>
+        <div class="card-top">
+          <span class="badge core">Parts of Speech</span>
+          <span class="level-tag">Beginner – Intermediate</span>
+        </div>
+        <h3>Adverbs</h3>
+        <p>Learn how to modify verbs and adjectives, and place adverbs of frequency naturally.</p>
+        <div class="example">Example: She <strong>always</strong> speaks <strong>clearly</strong> in class.</div>
+      </div>
+      <div class="card-footer">
+        <span>Start Quiz &rarr;</span>
+        <span class="file-hint">adverbs_quiz.html</span>
+      </div>
+    </a>
+
+    <!-- 6. Prepositions -->
+    <a class="card" href="prepositions_quiz.html" data-category="core" data-keywords="prepositions in on at time place movement">
+      <div>
+        <div class="card-top">
+          <span class="badge core">Parts of Speech</span>
+          <span class="level-tag">Beginner – Intermediate</span>
+        </div>
+        <h3>Prepositions</h3>
+        <p>Choose the right prepositions of time, place, direction, and common word combinations.</p>
+        <div class="example">Example: The meeting starts <strong>at</strong> 9:00 AM <strong>on</strong> Monday.</div>
+      </div>
+      <div class="card-footer">
+        <span>Start Quiz &rarr;</span>
+        <span class="file-hint">prepositions_quiz.html</span>
+      </div>
+    </a>
+
+    <!-- 7. Gerunds and Infinitives -->
+    <a class="card" href="gerunds_infinitives_quiz.html" data-category="core" data-keywords="gerunds infinitives -ing to verb patterns">
+      <div>
+        <div class="card-top">
+          <span class="badge core">Verbs</span>
+          <span class="level-tag">Intermediate</span>
+        </div>
+        <h3>Gerunds and Infinitives</h3>
+        <p>Know when a verb should be followed by an -ing form or "to + base verb."</p>
+        <div class="example">Example: I enjoy <strong>reading</strong>, and I hope <strong>to write</strong> a book.</div>
+      </div>
+      <div class="card-footer">
+        <span>Start Quiz &rarr;</span>
+        <span class="file-hint">gerunds_infinitives_quiz.html</span>
+      </div>
+    </a>
+
+    <!-- 8. Voice (Active and Passive) -->
+    <a class="card" href="voice_active_passive_quiz.html" data-category="structure" data-keywords="voice active passive by agent">
+      <div>
+        <div class="card-top">
+          <span class="badge structure">Sentence Structure</span>
+          <span class="level-tag">Intermediate</span>
+        </div>
+        <h3>Active &amp; Passive Voice</h3>
+        <p>Transform active sentences into passive ones and recognize when passive voice is best.</p>
+        <div class="example">Example: The report <strong>was written</strong> by the team.</div>
+      </div>
+      <div class="card-footer">
+        <span>Start Quiz &rarr;</span>
+        <span class="file-hint">voice_active_passive_quiz.html</span>
+      </div>
+    </a>
+
+    <!-- 9. Relative Clauses -->
+    <a class="card" href="relative_clauses_quiz.html" data-category="structure" data-keywords="relative clauses who whom whose which that where">
+      <div>
+        <div class="card-top">
+          <span class="badge structure">Clauses</span>
+          <span class="level-tag">Intermediate – Advanced</span>
+        </div>
+        <h3>Relative Clauses</h3>
+        <p>Connect ideas smoothly using who, whom, whose, which, that, and where.</p>
+        <div class="example">Example: The teacher <strong>who</strong> helped me lives nearby.</div>
+      </div>
+      <div class="card-footer">
+        <span>Start Quiz &rarr;</span>
+        <span class="file-hint">relative_clauses_quiz.html</span>
+      </div>
+    </a>
+
+    <!-- 10. Sentence Structure -->
+    <a class="card" href="sentence_structure_quiz.html" data-category="structure" data-keywords="sentence structure simple compound complex fragments run-on">
+      <div>
+        <div class="card-top">
+          <span class="badge structure">Sentences</span>
+          <span class="level-tag">Beginner – Advanced</span>
+        </div>
+        <h3>Sentence Structure</h3>
+        <p>Build clear simple, compound, and complex sentences while avoiding fragments and run-ons.</p>
+        <div class="example">Example: Although it rained, <strong>we walked to school</strong>.</div>
+      </div>
+      <div class="card-footer">
+        <span>Start Quiz &rarr;</span>
+        <span class="file-hint">sentence_structure_quiz.html</span>
+      </div>
+    </a>
+
+    <!-- 11. Conjunctions -->
+    <a class="card" href="conjunctions_quiz.html" data-category="structure" data-keywords="conjunctions and but so because although fanboys">
+      <div>
+        <div class="card-top">
+          <span class="badge structure">Connectors</span>
+          <span class="level-tag">Beginner – Intermediate</span>
+        </div>
+        <h3>Conjunctions</h3>
+        <p>Link words and clauses accurately with coordinating, subordinating, and correlative conjunctions.</p>
+        <div class="example">Example: She studied hard, <strong>so</strong> she passed the exam.</div>
+      </div>
+      <div class="card-footer">
+        <span>Start Quiz &rarr;</span>
+        <span class="file-hint">conjunctions_quiz.html</span>
+      </div>
+    </a>
+
+    <!-- 12. Tag Questions -->
+    <a class="card" href="tag_questions_quiz.html" data-category="structure" data-keywords="tag questions isn't it don't you auxiliary">
+      <div>
+        <div class="card-top">
+          <span class="badge structure">Questions</span>
+          <span class="level-tag">Elementary – Intermediate</span>
+        </div>
+        <h3>Tag Questions</h3>
+        <p>Practice matching positive and negative statements with the right short question endings.</p>
+        <div class="example">Example: You speak English, <strong>don't you?</strong></div>
+      </div>
+      <div class="card-footer">
+        <span>Start Quiz &rarr;</span>
+        <span class="file-hint">tag_questions_quiz.html</span>
+      </div>
+    </a>
+
+    <!-- 13. Punctuation -->
+    <a class="card" href="punctuation_quiz.html" data-category="structure" data-keywords="punctuation comma apostrophe semicolon period quotation marks">
+      <div>
+        <div class="card-top">
+          <span class="badge structure">Writing Mechanics</span>
+          <span class="level-tag">Beginner – Advanced</span>
+        </div>
+        <h3>Punctuation</h3>
+        <p>Master commas, apostrophes, semicolons, colons, and quotation marks in clear writing.</p>
+        <div class="example">Example: Let's eat<strong>,</strong> Grandma! (vs. Let's eat Grandma!)</div>
+      </div>
+      <div class="card-footer">
+        <span>Start Quiz &rarr;</span>
+        <span class="file-hint">punctuation_quiz.html</span>
+      </div>
+    </a>
+
+    <!-- 14. Phrasal Verbs -->
+    <a class="card" href="phrasal_verbs_quiz.html" data-category="vocab" data-keywords="phrasal verbs give up look after turn on separable">
+      <div>
+        <div class="card-top">
+          <span class="badge vocab">Expressions</span>
+          <span class="level-tag">Intermediate – Advanced</span>
+        </div>
+        <h3>Phrasal Verbs</h3>
+        <p>Understand common verb + preposition/adverb combinations used in everyday conversation.</p>
+        <div class="example">Example: Please <strong>turn off</strong> the lights before leaving.</div>
+      </div>
+      <div class="card-footer">
+        <span>Start Quiz &rarr;</span>
+        <span class="file-hint">phrasal_verbs_quiz.html</span>
+      </div>
+    </a>
+
+    <!-- 15. Idioms -->
+    <a class="card" href="idioms_quiz.html" data-category="vocab" data-keywords="idioms expressions figurative meaning">
+      <div>
+        <div class="card-top">
+          <span class="badge vocab">Expressions</span>
+          <span class="level-tag">Intermediate – Advanced</span>
+        </div>
+        <h3>Common English Idioms</h3>
+        <p>Learn the real meanings behind popular figurative expressions used by native speakers.</p>
+        <div class="example">Example: Studying every day is <strong>a piece of cake</strong> now.</div>
+      </div>
+      <div class="card-footer">
+        <span>Start Quiz &rarr;</span>
+        <span class="file-hint">idioms_quiz.html</span>
+      </div>
+    </a>
+
+    <!-- 16. Slang & Informal English -->
+    <a class="card" href="slang_informal_english_quiz.html" data-category="vocab" data-keywords="slang informal casual spoken english">
+      <div>
+        <div class="card-top">
+          <span class="badge vocab">Spoken English</span>
+          <span class="level-tag">Intermediate – Advanced</span>
+        </div>
+        <h3>Everyday Slang &amp; Casual Phrases</h3>
+        <p>Recognize modern, informal expressions heard in movies, social media, and casual chats.</p>
+        <div class="example">Example: No worries, I'm <strong>down to</strong> grab coffee later!</div>
+      </div>
+      <div class="card-footer">
+        <span>Start Quiz &rarr;</span>
+        <span class="file-hint">slang_informal_english_quiz.html</span>
+      </div>
+    </a>
+
+    <!-- BONUS ESSENTIAL ESL TOPICS -->
+    <!-- 17. Subject-Verb Agreement -->
+    <a class="card" href="subject_verb_agreement_quiz.html" data-category="bonus" data-keywords="subject verb agreement singular plural">
+      <div>
+        <div class="card-top">
+          <span class="badge bonus">Essential ESL</span>
+          <span class="level-tag">Beginner – Intermediate</span>
+        </div>
+        <h3>Subject-Verb Agreement</h3>
+        <p>Match singular and plural subjects with the correct verb forms, even in tricky sentences.</p>
+        <div class="example">Example: Everyone in the class <strong>is</strong> ready for the quiz.</div>
+      </div>
+      <div class="card-footer">
+        <span>Start Quiz &rarr;</span>
+        <span class="file-hint">subject_verb_agreement_quiz.html</span>
+      </div>
+    </a>
+
+    <!-- 18. Modal Verbs -->
+    <a class="card" href="modal_verbs_quiz.html" data-category="bonus" data-keywords="modal verbs can could should must might would">
+      <div>
+        <div class="card-top">
+          <span class="badge bonus">Essential ESL</span>
+          <span class="level-tag">Beginner – Intermediate</span>
+        </div>
+        <h3>Modal Verbs</h3>
+        <p>Express ability, polite requests, advice, obligation, and possibility with modal verbs.</p>
+        <div class="example">Example: You <strong>should</strong> check your answers carefully.</div>
+      </div>
+      <div class="card-footer">
+        <span>Start Quiz &rarr;</span>
+        <span class="file-hint">modal_verbs_quiz.html</span>
+      </div>
+    </a>
+
+    <!-- 19. Conditionals (If-Clauses) -->
+    <a class="card" href="conditionals_quiz.html" data-category="bonus" data-keywords="conditionals if clauses zero first second third">
+      <div>
+        <div class="card-top">
+          <span class="badge bonus">Essential ESL</span>
+          <span class="level-tag">Intermediate – Advanced</span>
+        </div>
+        <h3>Conditionals (If-Clauses)</h3>
+        <p>Practice zero, first, second, and third conditionals for real and imaginary situations.</p>
+        <div class="example">Example: If I <strong>had</strong> more time, I <strong>would travel</strong> more.</div>
+      </div>
+      <div class="card-footer">
+        <span>Start Quiz &rarr;</span>
+        <span class="file-hint">conditionals_quiz.html</span>
+      </div>
+    </a>
+
+    <!-- 20. Countable & Uncountable Nouns -->
+    <a class="card" href="countable_uncountable_nouns_quiz.html" data-category="bonus" data-keywords="nouns countable uncountable quantifiers much many some any">
+      <div>
+        <div class="card-top">
+          <span class="badge bonus">Essential ESL</span>
+          <span class="level-tag">Beginner – Intermediate</span>
+        </div>
+        <h3>Countable &amp; Uncountable Nouns</h3>
+        <p>Use quantifiers like much, many, some, any, a few, and a little accurately.</p>
+        <div class="example">Example: She gave me <strong>some</strong> helpful <strong>advice</strong>.</div>
+      </div>
+      <div class="card-footer">
+        <span>Start Quiz &rarr;</span>
+        <span class="file-hint">countable_uncountable_nouns_quiz.html</span>
+      </div>
+    </a>
+
+    <!-- 21. Pronouns & Possessives -->
+    <a class="card" href="pronouns_possessives_quiz.html" data-category="bonus" data-keywords="pronouns subject object possessive reflexive">
+      <div>
+        <div class="card-top">
+          <span class="badge bonus">Essential ESL</span>
+          <span class="level-tag">Beginner</span>
+        </div>
+        <h3>Pronouns &amp; Possessives</h3>
+        <p>Distinguish subject, object, possessive, and reflexive pronouns (e.g., its vs. it's).</p>
+        <div class="example">Example: The dog wagged <strong>its</strong> tail and looked at <strong>us</strong>.</div>
+      </div>
+      <div class="card-footer">
+        <span>Start Quiz &rarr;</span>
+        <span class="file-hint">pronouns_possessives_quiz.html</span>
+      </div>
+    </a>
+
+    <!-- 22. Reported Speech -->
+    <a class="card" href="reported_speech_quiz.html" data-category="bonus" data-keywords="reported indirect speech say tell ask">
+      <div>
+        <div class="card-top">
+          <span class="badge bonus">Essential ESL</span>
+          <span class="level-tag">Intermediate – Advanced</span>
+        </div>
+        <h3>Reported (Indirect) Speech</h3>
+        <p>Report what someone else said by shifting verb tenses, pronouns, and time expressions.</p>
+        <div class="example">Example: He said that he <strong>was studying</strong> for the test.</div>
+      </div>
+      <div class="card-footer">
+        <span>Start Quiz &rarr;</span>
+        <span class="file-hint">reported_speech_quiz.html</span>
+      </div>
+    </a>
+  </section>
+
+  <section class="tips-box">
+    <h2>Quick Study Tips for ESL Learners</h2>
+    <div class="tips-grid">
+      <div class="tip">
+        <strong>1. Start with Core Foundations</strong>
+        <span>Begin with Articles, Tenses, Subject-Verb Agreement, and Pronouns before moving to advanced clauses.</span>
+      </div>
+      <div class="tip">
+        <strong>2. Read Examples Aloud</strong>
+        <span>Saying example sentences out loud helps train your ear to recognize natural English word order.</span>
+      </div>
+      <div class="tip">
+        <strong>3. Review Every Mistake</strong>
+        <span>Read the explanation after each question to understand <em>why</em> an answer is correct, not just memorize it.</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    ESL Grammar Practice Portal &bull; Designed for clear, self-paced English learning
+  </footer>
+</main>
+
+<script>
+const filterBtns = document.querySelectorAll(".filter-btn");
+const cards = document.querySelectorAll(".card");
+const searchInput = document.getElementById("searchInput");
+const countLabel = document.getElementById("countLabel");
+
+let activeCategory = "all";
+
+function updateDisplay() {
+  const query = searchInput.value.trim().toLowerCase();
+  let visibleCount = 0;
+
+  cards.forEach(card => {
+    const category = card.dataset.category;
+    const text = (card.textContent + " " + (card.dataset.keywords || "")).toLowerCase();
+    const matchesCategory = activeCategory === "all" || category === activeCategory;
+    const matchesQuery = !query || text.includes(query);
+
+    if (matchesCategory && matchesQuery) {
+      card.classList.remove("hidden");
+      visibleCount++;
+    } else {
+      card.classList.add("hidden");
+    }
+  });
+
+  countLabel.textContent = visibleCount === cards.length
+    ? `Showing all ${cards.length} quizzes`
+    : `Showing ${visibleCount} of ${cards.length} quizzes`;
+}
+
+filterBtns.forEach(btn => {
+  btn.addEventListener("click", () => {
+    filterBtns.forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeCategory = btn.dataset.filter;
+    updateDisplay();
+  });
+});
+
+searchInput.addEventListener("input", updateDisplay);
+</script>
+</body>
+</html>

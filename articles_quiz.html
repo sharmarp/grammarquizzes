@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Articles and Countable/Uncountable Nouns | Adaptive MC Quiz</title>
+<style>
+:root{--ink:#172033;--muted:#5b6475;--line:#dce2eb;--bg:#f4f7fb;--card:#fff;--blue:#2457c5;--blue2:#eaf0ff;--green:#147a48;--greenbg:#e8f7ef;--red:#b42332;--redbg:#fff0f0;--gold:#8a5a00}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+main{max-width:900px;margin:30px auto;padding:0 16px}.hero,.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 4px 18px #1b31500b}
+h1{font-size:clamp(1.6rem,4vw,2.25rem);line-height:1.2;margin:0 0 8px}h2{font-size:1.25rem;margin:0 0 12px}.sub{color:var(--muted);margin:0}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.stat{background:#f1f4f9;border-radius:10px;padding:8px 12px;font-size:.92rem}.stat strong{font-variant-numeric:tabular-nums}
+.progress{height:9px;background:#e8edf5;border-radius:20px;overflow:hidden;margin:14px 0 22px}.bar{height:100%;width:0;background:var(--blue);transition:width .25s}
+.kicker{color:var(--blue);font-size:.82rem;font-weight:750;text-transform:uppercase;letter-spacing:.07em}
+.question{font-size:1.22rem;font-weight:650;margin:10px 0 18px}.options{display:grid;gap:10px}.option{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:13px 15px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:inherit;cursor:pointer;transition:.15s}.option:hover:not(:disabled){border-color:var(--blue);background:#f8faff}.option .letter{font-weight:800;color:var(--blue);min-width:22px}.option.selected{border-color:var(--blue);background:var(--blue2)}.option:disabled{cursor:default}.option.correct{border-color:var(--green);background:var(--greenbg)}.option.wrong{border-color:var(--red);background:var(--redbg)}
+button.primary,button.secondary{border:0;border-radius:10px;padding:11px 18px;font:650 1rem inherit;cursor:pointer}.primary{background:var(--blue);color:white}.secondary{background:#edf1f7;color:var(--ink)}button:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.feedback{margin-top:16px;padding:14px 16px;border-radius:12px;display:none}.feedback.show{display:block}.feedback.good{background:var(--greenbg);border:1px solid #b9e4cb}.feedback.bad{background:var(--redbg);border:1px solid #f0c2c6}.feedback strong{display:block;margin-bottom:4px}
+.note{font-size:.92rem;color:var(--muted);margin-top:14px}.hidden{display:none!important}.result{text-align:center}.score{font-size:2.6rem;font-weight:800;color:var(--blue);margin:4px}.review{margin-top:20px;text-align:left}.review-item{border-top:1px solid var(--line);padding:12px 0}.review-item small{color:var(--muted)}
+.tag{display:inline-block;background:#edf1f7;border-radius:20px;padding:3px 9px;font-size:.8rem;color:#3e4a60;margin-right:5px}
+@media(max-width:600px){main{margin:14px auto}.hero,.panel{padding:18px}.question{font-size:1.1rem}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+ <div class="kicker">English grammar practice</div>
+ <h1>Articles and Countable / Uncountable Nouns</h1>
+ <p class="sub">One multiple-choice question for each rule. Questions are selected from a reusable repository, and the difficulty adapts to your answers.</p>
+ <div class="stats">
+  <span class="stat">Question <strong id="counter">0 / 0</strong></span>
+  <span class="stat">Correct <strong id="correctCount">0</strong></span>
+  <span class="stat">Score <strong id="score">0%</strong></span>
+  <span class="stat">Level <strong id="level">1</strong></span>
+ </div>
+ <div class="progress"><div class="bar" id="bar"></div></div>
+</section>
+<section class="panel" id="quizPanel" style="margin-top:16px">
+ <div class="kicker" id="ruleLabel">Ready to begin</div>
+ <h2 id="ruleTitle">Your adaptive quiz</h2>
+ <div class="question" id="questionText">Select Start Quiz when you are ready. You will receive one question for every rule. The quiz will choose a different question from the repository each time you restart.</div>
+ <div class="options" id="options"></div>
+ <div class="feedback" id="feedback" aria-live="polite"></div>
+ <div class="actions">
+  <button class="primary" id="startBtn">Start Quiz</button>
+  <button class="primary hidden" id="checkBtn" disabled>Check Answer</button>
+  <button class="primary hidden" id="nextBtn">Next Question</button>
+ </div>
+ <p class="note" id="instruction">Choose the best answer. You can check each answer once. Feedback explains the rule and your score is updated immediately.</p>
+</section>
+<section class="panel result hidden" id="resultPanel" style="margin-top:16px">
+ <div class="kicker">Quiz complete</div><h2>Your final result</h2>
+ <div class="score" id="finalScore">0%</div>
+ <p id="finalMessage"></p>
+ <div class="stats" style="justify-content:center">
+  <span class="stat">Correct <strong id="finalCorrect">0</strong></span>
+  <span class="stat">Questions <strong id="finalTotal">0</strong></span>
+  <span class="stat">Points <strong id="finalPoints">0</strong></span>
+ </div>
+ <div class="review" id="review"></div>
+ <div class="actions" style="justify-content:center"><button class="primary" id="restartBtn">Take Another Quiz</button></div>
+</section>
+</main>
+<script>
+// Each rule has a bank of ten questions. A new question is drawn for every rule
+// on each attempt. Questions are shuffled so the order also changes.
+const bank = [
+{rule:"Countable nouns: singular and plural",items:[
+["There are three ___ on the table.",["book","books","bookes","a book"],1,"Use the plural form after a number greater than one.",1],
+["My ___ are waiting outside.",["friend","friends","a friend","an friends"],1,"The verb 'are' and the meaning show that more than one friend is meant.",1],
+["She bought two ___ yesterday.",["dress","dresses","a dress","dressing"],1,"Most nouns ending in -s, -sh, -ch, -x or -z add -es in the plural.",2],
+["How many ___ do you have?",["child","childs","children","childrens"],2,"The irregular plural of 'child' is 'children'.",2],
+["One ___ is missing from this set.",["keys","key","some key","the keys"],1,"After 'one', use a singular countable noun.",1],
+["The ___ in this building are very large.",["window","windows","a window","windowes"],1,"The plural noun is needed because the sentence refers to several windows.",1],
+["I saw two ___ near the lake.",["goose","geese","gooses","a goose"],1,"The irregular plural of 'goose' is 'geese'.",2],
+["Several ___ attended the meeting.",["woman","womans","women","a woman"],2,"The irregular plural of 'woman' is 'women'.",2],
+["There are five ___ in the classroom.",["student","students","a student","student's"],1,"A plural countable noun follows 'five'.",1],
+["These ___ belong to my neighbors.",["box","boxs","boxes","a box"],2,"The plural of 'box' is 'boxes'.",2]
+]},
+{rule:"Uncountable nouns: no a/an directly",items:[
+["Could you give me ___ advice?",["an","a","some","many"],2,"'Advice' is uncountable, so use 'some advice' or 'a piece of advice'.",1],
+["We need ___ information before deciding.",["an","many","a few","some"],3,"'Information' is uncountable. 'Some information' is correct.",1],
+["There is ___ furniture in the office.",["a","many","some","few"],2,"'Furniture' is uncountable and does not take 'a' or 'many'.",1],
+["She gave me ___ useful piece of advice.",["a","an","some","many"],0,"'Piece' is a singular countable unit, so it takes 'a'.",2],
+["How much ___ do we have left?",["apples","water","chairs","books"],1,"Use 'how much' with uncountable nouns. Water is uncountable.",1],
+["The researcher needs ___ equipment.",["an","many","a few","some"],3,"'Equipment' is uncountable; use 'some equipment'.",2],
+["I have too much ___ to finish tonight.",["homework","assignments","books","questions"],0,"'Homework' is uncountable in standard usage, so 'much' is appropriate.",2],
+["We bought ___ rice for dinner.",["a","an","some","many"],2,"'Rice' is uncountable when referring to the food as a substance.",1],
+["The news ___ surprising.",["are","were","is","have"],2,"'News' ends in -s but is grammatically singular and uncountable.",3],
+["There isn't ___ traffic on this road today.",["many","a few","much","several"],2,"'Traffic' is uncountable, so use 'much' in a negative sentence.",2]
+]},
+{rule:"Nouns that can be countable or uncountable",items:[
+["Would you like two ___ of coffee?",["coffee","coffees","much coffee","a coffee"],1,"'Coffees' can mean two cups or servings, so it is countable here.",2],
+["I need some ___ to print this document.",["papers","paper","a paper","many paper"],1,"'Paper' means material here, so it is uncountable.",2],
+["She wrote ___ about climate change for class.",["a paper","paper","some paper","many papers"],0,"'A paper' means one academic essay, a countable document.",2],
+["There is ___ in the soup.",["a chicken","some chicken","many chickens","an chicken"],1,"'Chicken' refers to food, so it is uncountable in this context.",2],
+["A ___ crossed the road.",["chicken","some chicken","chickens meat","much chicken"],0,"'A chicken' refers to one animal, which is countable.",2],
+["We ordered three ___ at the café.",["tea","teas","much tea","a tea"],1,"'Teas' can refer to three cups or servings.",2],
+["I spilled ___ on my shirt.",["a wine","some wine","many wines","an wine"],1,"'Wine' is uncountable when referring to the liquid.",1],
+["The restaurant offers several local ___.",["wine","wines","much wine","a wine"],1,"'Wines' refers to different varieties, making it countable.",3],
+["There are two ___ of experience that matter here.",["experience","experiences","much experience","an experience"],1,"'Experiences' means separate events or things that happened.",3],
+["Travel can be a valuable ___ for young people.",["experience","experiences","many experience","an experiences"],0,"'Experience' means knowledge gained over time here, so it is uncountable.",3]
+]},
+{rule:"A/an with a singular, nonspecific countable noun",items:[
+["I saw ___ bird in the garden.",["a","an","the","no article"],0,"Use 'a' for one nonspecific singular countable noun mentioned for the first time.",1],
+["She is looking for ___ apartment.",["a","an","the","no article"],1,"'Apartment' begins with a vowel sound, so use 'an'.",1],
+["A doctor should listen carefully to ___ patient.",["a","an","the","no article"],2,"In this context, 'the patient' refers to the particular patient being discussed.",3],
+["He wants to buy ___ bicycle.",["a","an","the","no article"],0,"A bicycle is one nonspecific singular countable item.",1],
+["We stayed in ___ small hotel near the station.",["a","an","the","no article"],0,"Use 'a' before a singular countable noun introduced for the first time.",2],
+["I need ___ new notebook for class.",["a","an","the","no article"],0,"'Notebook' is singular and countable, and it is not identified as a particular one.",1],
+["She adopted ___ puppy from the shelter.",["a","an","the","no article"],0,"Use 'a' before a nonspecific singular countable noun beginning with a consonant sound.",1],
+["Can you recommend ___ good dentist?",["a","an","the","no article"],0,"The speaker asks for any one suitable dentist, not a known specific dentist.",2],
+["He hopes to become ___ architect.",["a","an","the","no article"],1,"'Architect' begins with a vowel sound, so use 'an'.",1],
+["A university needs ___ effective plan for student support.",["a","an","the","no article"],0,"'Effective' begins with a vowel sound, but the word is 'plan'; 'an effective plan' would be correct. Choose the article before the adjective phrase.",3]
+]},
+{rule:"Choose a/an by sound, not spelling",items:[
+["She waited for ___ hour.",["a","an","the","no article"],1,"The 'h' in 'hour' is silent. The word begins with a vowel sound.",1],
+["He studies at ___ university in Georgia.",["a","an","the","no article"],0,"'University' begins with a /y/ consonant sound, so use 'a'.",2],
+["It was ___ unusual experience.",["a","an","the","no article"],1,"'Unusual' begins with a vowel sound, so use 'an'.",2],
+["He is ___ honest man.",["a","an","the","no article"],1,"The 'h' in 'honest' is silent, so the first sound is a vowel.",2],
+["She is ___ European citizen.",["a","an","the","no article"],0,"'European' begins with a /y/ consonant sound.",2],
+["My cousin is ___ MBA student.",["a","an","the","no article"],1,"The letter M is pronounced 'em', which begins with a vowel sound.",3],
+["That is ___ one-way street.",["a","an","the","no article"],0,"'One' begins with a /w/ consonant sound.",2],
+["We saw ___ owl in the tree.",["a","an","the","no article"],1,"'Owl' begins with a vowel sound.",1],
+["She bought ___ useful tool.",["a","an","the","no article"],0,"'Useful' begins with a /y/ consonant sound.",2],
+["He gave ___ SOS signal.",["a","an","the","no article"],1,"The letter S is pronounced 'ess', beginning with a vowel sound.",3]
+]},
+{rule:"A/an for jobs and roles",items:[
+["My sister is ___ nurse.",["a","an","the","no article"],0,"Use a/an before a singular job title.",1],
+["He works as ___ engineer.",["a","an","the","no article"],1,"'Engineer' begins with a vowel sound and describes his job.",1],
+["Her uncle is ___ university professor.",["a","an","the","no article"],0,"'University' begins with a /y/ consonant sound.",2],
+["Mina became ___ excellent manager.",["a","an","the","no article"],1,"Use 'an' before the vowel sound in 'excellent'.",2],
+["My brother is ___ pilot.",["a","an","the","no article"],0,"A singular job title normally takes a/an.",1],
+["She hopes to become ___ artist.",["a","an","the","no article"],1,"'Artist' begins with a vowel sound.",1],
+["He was elected ___ chairperson of the committee.",["a","an","the","no article"],0,"The role is introduced as one nonspecific position; 'a chairperson' is appropriate.",3],
+["I work as ___ analyst for a research company.",["a","an","the","no article"],1,"'Analyst' begins with a vowel sound.",2],
+["Her father is ___ honest police officer.",["a","an","the","no article"],1,"The article is determined by the first sound of 'honest', not 'police'.",3],
+["They appointed her ___ head of the department.",["a","an","the","no article"],3,"Certain titles after verbs such as 'appoint' can be used without an article when they describe an official position.",3]
+]},
+{rule:"A/an is not used with plural or uncountable nouns",items:[
+["She bought ___ apples at the market.",["a","an","the","no article"],3,"Do not use a/an with plural countable nouns. Use 'some apples' if needed.",1],
+["We need ___ information about the program.",["a","an","the","no article"],3,"'Information' is uncountable and cannot take a/an directly.",1],
+["There is ___ milk in the refrigerator.",["a","an","the","no article"],3,"'Milk' is uncountable; use 'some milk' or no article in this sentence.",2],
+["They purchased ___ chairs for the office.",["a","an","the","no article"],3,"Plural countable nouns do not take a/an.",1],
+["I received ___ advice from my professor.",["a","an","the","no article"],3,"'Advice' is uncountable. Say 'a piece of advice' to count it.",2],
+["He has ___ homework to complete.",["a","an","the","no article"],3,"'Homework' is uncountable and does not take a/an.",1],
+["We saw ___ interesting buildings downtown.",["a","an","the","no article"],3,"The noun is plural, so a/an cannot be used.",2],
+["She gave me ___ piece of information.",["a","an","the","no article"],0,"'Piece' is singular and countable, so it takes 'a'.",2],
+["I bought ___ equipment for the lab.",["a","an","the","no article"],3,"'Equipment' is uncountable. Use 'some equipment' or 'a piece of equipment'.",2],
+["They have ___ beautiful gardens behind the house.",["a","an","the","no article"],3,"'Gardens' is plural, so do not use a/an.",1]
+]},
+{rule:"The: second mention",items:[
+["I bought a book. ___ book is about Nepal.",["A","An","The","No article"],2,"Use 'the' when the noun has already been introduced and is now identifiable.",1],
+["A dog followed us. ___ dog was very friendly.",["A","An","The","No article"],2,"The second mention refers to the same dog.",1],
+["We saw a movie last night. ___ movie was excellent.",["A","An","The","No article"],2,"The second mention identifies the movie already mentioned.",1],
+["She found a wallet. ___ wallet contained two cards.",["A","An","The","No article"],2,"Use 'the' for the wallet already introduced.",1],
+["A student asked a question. ___ question was difficult.",["A","An","The","No article"],2,"The question is identifiable because it was mentioned in the previous sentence.",2],
+["I met a scientist. ___ scientist studies ocean life.",["A","An","The","No article"],2,"The second reference is to the same scientist.",1],
+["He rented an apartment. ___ apartment has a balcony.",["A","An","The","No article"],2,"The apartment is now identifiable from the first sentence.",1],
+["A storm began. ___ storm lasted all night.",["A","An","The","No article"],2,"Use 'the' on second mention of the same storm.",1],
+["They adopted a cat. ___ cat sleeps on the sofa.",["A","An","The","No article"],2,"The cat is already known from the first sentence.",1],
+["I read an article. ___ article discussed renewable energy.",["A","An","The","No article"],2,"The second sentence refers to the specific article just introduced.",1]
+]},
+{rule:"The: situation makes the noun clear",items:[
+["Please close ___ door.",["a","an","the","no article"],2,"In a shared situation, the listener can identify the relevant door.",2],
+["Could you turn off ___ light?",["a","an","the","no article"],2,"The room's light is clear from the situation.",2],
+["Please pass me ___ salt.",["a","an","the","no article"],2,"At a meal, the salt being used is identifiable from the situation.",2],
+["The baby is asleep. Please lower ___ volume.",["a","an","the","no article"],2,"The relevant volume, such as the television or music, is understood in context.",3],
+["Can you open ___ window? It is hot in here.",["a","an","the","no article"],2,"The speaker means a particular window that is clear in the shared setting.",2],
+["Put your bag on ___ table, please.",["a","an","the","no article"],2,"The table in the shared room is identifiable.",2],
+["Please answer ___ phone.",["a","an","the","no article"],2,"'The phone' refers to the phone ringing in the current situation.",2],
+["Would you mind moving ___ car? It is blocking my driveway.",["a","an","the","no article"],2,"The car is identifiable from the situation described.",2],
+["Please lock ___ gate before you leave.",["a","an","the","no article"],2,"The relevant gate is clear to the listener.",2],
+["Could you switch off ___ fan?",["a","an","the","no article"],2,"The fan in the current room is identifiable.",2]
+]},
+{rule:"The: identifying phrase or clause",items:[
+["___ woman in the blue coat is my professor.",["A","An","The","No article"],2,"The phrase 'in the blue coat' identifies which woman.",2],
+["I returned ___ book that you lent me.",["a","an","the","no article"],2,"The clause 'that you lent me' identifies a particular book.",2],
+["___ keys on the table are yours.",["A","An","The","No article"],2,"The phrase 'on the table' identifies the keys.",2],
+["We visited ___ house where my father grew up.",["a","an","the","no article"],2,"The relative clause identifies a specific house.",3],
+["She spoke to ___ man who called yesterday.",["a","an","the","no article"],2,"The clause 'who called yesterday' identifies the man.",2],
+["Please read ___ instructions on the first page.",["a","an","the","no article"],2,"The phrase 'on the first page' identifies particular instructions.",2],
+["___ student sitting near the door has a question.",["A","An","The","No article"],2,"The participle phrase identifies which student.",3],
+["I liked ___ painting that we saw at the museum.",["a","an","the","no article"],2,"The clause identifies the particular painting.",2],
+["They repaired ___ roof of our house.",["a","an","the","no article"],2,"'Our house' identifies the particular roof.",2],
+["She chose ___ answer at the bottom of the page.",["a","an","the","no article"],2,"The phrase 'at the bottom of the page' identifies the answer.",2]
+]},
+{rule:"The: unique or clearly defined things",items:[
+["___ sun rises in the east.",["A","An","The","No article"],2,"Use 'the' with the unique sun in our solar system.",1],
+["___ internet has changed communication.",["A","An","The","No article"],2,"'The internet' is conventionally used with the definite article.",2],
+["We could see ___ moon through the clouds.",["a","an","the","no article"],2,"The moon is treated as unique in this context.",1],
+["The hikers looked up at ___ sky.",["a","an","the","no article"],2,"'The sky' is the commonly used expression.",1],
+["The Earth moves around ___ sun.",["a","an","the","no article"],2,"Use 'the' with the unique sun.",1],
+["She left her keys in ___ kitchen.",["a","an","the","no article"],2,"The kitchen in the relevant home is a clearly defined room.",2],
+["Please wait in ___ living room.",["a","an","the","no article"],2,"The living room in the relevant home is identifiable.",2],
+["The satellite is orbiting ___ Earth.",["a","an","the","no article"],2,"Use 'the' with the unique planet in this context.",1],
+["We watched the clouds move across ___ sky.",["a","an","the","no article"],2,"The conventional expression is 'the sky'.",1],
+["The documents are on ___ desk beside the printer.",["a","an","the","no article"],2,"The phrase identifies a particular desk.",2]
+]},
+{rule:"The: superlatives and ordinal numbers",items:[
+["Mount Everest is ___ highest mountain above sea level.",["a","an","the","no article"],2,"Superlatives normally take 'the'.",1],
+["This is ___ most useful chapter in the book.",["a","an","the","no article"],2,"Use 'the' before a superlative.",1],
+["Our office is on ___ third floor.",["a","an","the","no article"],2,"Ordinal numbers normally take 'the'.",1],
+["She was ___ first person to arrive.",["a","an","the","no article"],2,"Use 'the' before the ordinal 'first'.",1],
+["That was ___ best answer in the class.",["a","an","the","no article"],2,"'Best' is a superlative and takes 'the'.",1],
+["He lives on ___ second floor of the building.",["a","an","the","no article"],2,"Use 'the' with ordinal numbers such as 'second'.",1],
+["This is ___ least expensive option.",["a","an","the","no article"],2,"Use 'the' with the superlative 'least expensive'.",2],
+["It was ___ last question on the test.",["a","an","the","no article"],2,"Use 'the' before 'last' when it identifies the final item.",1],
+["She finished in ___ fourth position.",["a","an","the","no article"],2,"Ordinal positions normally take 'the'.",2],
+["That is ___ most challenging problem in the set.",["a","an","the","no article"],2,"The superlative phrase requires 'the'.",1]
+]},
+{rule:"The: comparative structures",items:[
+["___ more you practise, ___ more confident you become.",["A / a","The / the","No article / the","The / no article"],1,"The correlative comparative pattern is 'the more..., the more...'.",3],
+["___ harder you work, ___ easier the task becomes.",["A / an","The / the","No article / no article","An / the"],1,"Use 'the' in both parts of this comparative structure.",3],
+["This is ___ better of the two options.",["a","an","the","no article"],2,"Use 'the' with a comparative when selecting one of two.",3],
+["___ sooner we leave, ___ sooner we will arrive.",["The / the","A / a","No article / no article","The / a"],0,"The pattern is 'the sooner..., the sooner...'.",3],
+["Of the two proposals, this is ___ more practical.",["a","an","the","no article"],2,"A comparative selecting one of two takes 'the'.",3],
+["___ less you worry, ___ better you may feel.",["A / the","The / the","No article / a","The / no article"],1,"Use 'the' in both halves of the correlative comparative.",3],
+["She is ___ taller of the two sisters.",["a","an","the","no article"],2,"The comparative identifies one member of a pair.",3],
+["___ longer the meeting lasts, ___ more tired everyone becomes.",["The / the","A / a","No article / no article","The / a"],0,"Both clauses use 'the' in this fixed comparative pattern.",3],
+["This route is ___ shorter of the two.",["a","an","the","no article"],2,"Use 'the' with a comparative that distinguishes one of two.",3],
+["___ more carefully you read, ___ fewer mistakes you make.",["A / the","The / the","No article / no article","The / a"],1,"The standard pattern is 'the more..., the fewer...'.",3]
+]},
+{rule:"The: musical instruments",items:[
+["She plays ___ piano very well.",["a","an","the","no article"],2,"The usual pattern for playing a musical instrument is 'play the piano'.",1],
+["His brother plays ___ guitar.",["a","an","the","no article"],2,"Use 'the' in the usual instrument pattern.",1],
+["My daughter is learning to play ___ violin.",["a","an","the","no article"],2,"The standard expression is 'play the violin'.",1],
+["He plays ___ drums in a jazz band.",["a","an","the","no article"],2,"Use 'the' with musical instruments in this pattern.",1],
+["Can you play ___ flute?",["a","an","the","no article"],2,"The usual construction is 'play the flute'.",1],
+["She has been studying ___ cello for five years.",["a","an","the","no article"],2,"Use 'the' before the instrument in this construction.",2],
+["They play ___ trumpet in the school band.",["a","an","the","no article"],2,"The conventional pattern uses 'the'.",2],
+["He wants to learn ___ saxophone.",["a","an","the","no article"],2,"Use 'the' when referring to playing or learning the instrument generally.",2],
+["I enjoy listening to her play ___ harp.",["a","an","the","no article"],2,"The usual instrument construction takes 'the'.",2],
+["She plays ___ piano, but she does not play ___ guitar.",["the / the","a / a","no article / no article","the / a"],0,"Use 'the' before both instruments in the standard pattern.",2]
+]},
+{rule:"The: named public or institutional buildings",items:[
+["The president lives in ___ White House.",["a","an","the","no article"],2,"The established name is 'the White House'.",1],
+["Tourists visited ___ Capitol during their trip.",["a","an","the","no article"],2,"The established name is 'the Capitol'.",2],
+["She researched the collection at ___ Library of Congress.",["a","an","the","no article"],2,"The institution's established name includes 'the'.",2],
+["We spent the afternoon at ___ National Gallery.",["a","an","the","no article"],2,"This institution's name is commonly used with 'the'.",2],
+["The delegation toured ___ United States Capitol.",["a","an","the","no article"],2,"The established name includes the definite article.",3],
+["They visited ___ British Museum in London.",["a","an","the","no article"],2,"The usual name is 'the British Museum'.",2],
+["The students went to ___ National Museum of American History.",["a","an","the","no article"],2,"The established institutional name takes 'the'.",3],
+["We saw a performance at ___ Royal Opera House.",["a","an","the","no article"],2,"The established name is 'the Royal Opera House'.",2],
+["The group toured ___ Pentagon.",["a","an","the","no article"],2,"The established name is 'the Pentagon'.",2],
+["They met outside ___ United Nations Headquarters.",["a","an","the","no article"],2,"The established name is commonly used with 'the'.",3]
+]},
+{rule:"Zero article: plural countable nouns in general",items:[
+["___ Books can broaden your perspective.",["A","The","No article","An"],2,"Use no article with plural countable nouns when speaking generally.",1],
+["___ Dogs are loyal animals.",["A","The","No article","An"],2,"The sentence makes a general statement about dogs.",1],
+["___ Students need regular feedback.",["A","The","No article","An"],2,"Use no article for plural nouns in a general meaning.",1],
+["___ Computers have changed modern workplaces.",["A","The","No article","An"],2,"The sentence refers to computers generally, not specific computers.",1],
+["___ Children learn in different ways.",["A","The","No article","An"],2,"Plural countable nouns used generally take no article.",1],
+["___ Cars produce emissions.",["A","The","No article","An"],2,"The sentence makes a general statement about cars.",1],
+["___ Teachers play an important role in education.",["A","The","No article","An"],2,"'Teachers' means teachers in general.",1],
+["___ Rivers provide water for many communities.",["A","The","No article","An"],2,"Use no article for a general plural noun.",2],
+["___ Phones are useful tools.",["A","The","No article","An"],2,"The statement refers to phones generally.",1],
+["___ Questions at the end of this worksheet are difficult.",["A","The","No article","An"],1,"The phrase 'at the end of this worksheet' identifies particular questions.",3]
+]},
+{rule:"Zero article: uncountable nouns in general",items:[
+["___ Education is important for society.",["A","The","No article","An"],2,"Use no article with an uncountable noun in a general statement.",1],
+["___ Information travels quickly online.",["A","The","No article","An"],2,"'Information' is uncountable and is used generally.",1],
+["___ Rice is a staple food in Nepal.",["A","The","No article","An"],2,"Use no article when referring to rice as food generally.",1],
+["___ Research requires patience.",["A","The","No article","An"],2,"'Research' is uncountable in this general meaning.",2],
+["___ Traffic can be stressful.",["A","The","No article","An"],2,"Use no article with the general uncountable noun 'traffic'.",1],
+["___ Money does not guarantee happiness.",["A","The","No article","An"],2,"'Money' is uncountable and used generally.",1],
+["___ Advice from experienced teachers can be valuable.",["A","The","No article","An"],2,"'Advice' is uncountable and used generally.",2],
+["___ Water is essential for life.",["A","The","No article","An"],2,"The sentence refers to water as a substance in general.",1],
+["___ Furniture can be expensive.",["A","The","No article","An"],2,"'Furniture' is uncountable and used generally.",1],
+["___ Information you sent yesterday was helpful.",["A","The","No article","An"],1,"The relative clause identifies specific information.",3]
+]},
+{rule:"Zero article: most names of people, cities, countries, continents and streets",items:[
+["She moved from ___ Nepal to ___ Canada.",["the / the","no article / no article","a / a","the / no article"],1,"Most country names, including Nepal and Canada, take no article.",2],
+["___ Kathmandu is the capital of Nepal.",["A","The","No article","An"],2,"City names normally take no article.",1],
+["They traveled across ___ Asia last year.",["a","the","no article","an"],2,"Continent names generally take no article.",1],
+["My office is on ___ Main Street.",["a","the","no article","an"],2,"Most street names take no article.",1],
+["___ Ramjee teaches mathematics.",["A","The","No article","An"],2,"Personal names normally take no article.",1],
+["She grew up in ___ Atlanta.",["a","the","no article","an"],2,"City names normally take no article.",1],
+["We toured ___ Europe in the summer.",["a","the","no article","an"],2,"Continent names normally take no article.",1],
+["He lives near ___ Pennsylvania Avenue.",["a","the","no article","an"],2,"Most street names take no article.",2],
+["They moved to ___ South Africa.",["a","the","no article","an"],2,"South Africa is a country name that normally takes no article.",2],
+["The conference will be held in ___ New York.",["a","the","no article","an"],2,"Most city names take no article.",1]
+]},
+{rule:"Zero article: languages, subjects, sports and meals",items:[
+["She speaks ___ Nepali and English.",["a","the","no article","an"],2,"Language names normally take no article.",1],
+["I study ___ mathematics and biology.",["a","the","no article","an"],2,"Academic subject names normally take no article.",1],
+["They play ___ volleyball after class.",["a","the","no article","an"],2,"Names of sports normally take no article.",1],
+["We had ___ breakfast at seven.",["a","the","no article","an"],2,"The names of meals normally take no article.",1],
+["He is learning ___ Japanese.",["a","the","no article","an"],2,"Language names generally take no article.",1],
+["She teaches ___ physics at the college.",["a","the","no article","an"],2,"Academic subjects generally take no article.",1],
+["The children play ___ soccer every weekend.",["a","the","no article","an"],2,"Sports used generally take no article.",1],
+["They usually eat ___ lunch at noon.",["a","the","no article","an"],2,"Meal names normally take no article.",1],
+["___ English spoken in this region has a distinctive accent.",["A","The","No article","An"],1,"The phrase identifies a particular variety of English.",3],
+["___ breakfast served at the hotel was excellent.",["A","The","No article","An"],1,"The phrase identifies a specific breakfast.",3]
+]},
+{rule:"Zero article: days, months, seasons and years",items:[
+["The appointment is on ___ Monday.",["a","the","no article","an"],2,"Days of the week normally take no article in ordinary time expressions.",1],
+["We usually travel in ___ August.",["a","the","no article","an"],2,"Month names normally take no article.",1],
+["It often snows here in ___ winter.",["a","the","no article","an"],2,"Season names commonly take no article when used generally.",1],
+["She graduated in ___ 2024.",["a","the","no article","an"],2,"Years normally take no article.",1],
+["The office is closed on ___ Fridays.",["a","the","no article","an"],2,"Plural day names used for regular events take no article.",2],
+["They moved here in ___ September 2022.",["a","the","no article","an"],2,"Month and year expressions normally take no article.",1],
+["We went hiking during ___ spring.",["a","the","no article","an"],2,"Season names are often used without an article in general time expressions.",1],
+["The Monday after the holiday was busy. ___ Monday was unusually crowded.",["A","The","No article","An"],1,"The phrase identifies one particular Monday.",3],
+["___ summer of 2025 was unusually hot.",["A","The","No article","An"],1,"The phrase identifies a particular summer.",3],
+["The course begins in ___ January.",["a","the","no article","an"],2,"Month names normally take no article.",1]
+]},
+{rule:"Zero article: common time expressions",items:[
+["The baby usually sleeps ___ night.",["at a","at the","at","in the"],2,"The fixed expression is 'at night'.",1],
+["The meeting begins ___ noon.",["at a","at the","at","in the"],2,"Use no article in the expression 'at noon'.",1],
+["We arrived just before ___ sunrise.",["a","the","no article","an"],2,"'Before sunrise' is a common expression without an article.",2],
+["The streets were quiet after ___ sunset.",["a","the","no article","an"],2,"'After sunset' normally takes no article.",2],
+["The train leaves at ___ midnight.",["a","the","no article","an"],2,"The fixed time expression is 'at midnight'.",1],
+["Owls are often active ___ night.",["at a","at the","at","in the"],2,"Use 'at night' without an article.",1],
+["The workers started before ___ dawn.",["a","the","no article","an"],2,"'Before dawn' is a conventional expression without an article.",2],
+["I prefer to study ___ the morning.",["at","in","on","no article"],1,"The conventional expression is 'in the morning'.",1],
+["We exercise ___ the afternoon.",["at","in","on","no article"],1,"Use 'in the afternoon'.",1],
+["She likes reading ___ the evening.",["at","in","on","no article"],1,"Use 'in the evening'.",1]
+]},
+{rule:"Institutional expressions: purpose versus building",items:[
+["The children go to ___ school every weekday.",["a","the","no article","an"],2,"'Go to school' means attend school as a student.",2],
+["I went to ___ school to speak with the principal.",["a","the","no article","an"],1,"The speaker means a particular school building.",2],
+["The baby is ___ bed now.",["a","the","no article","an"],2,"'In bed' refers to the normal purpose of sleeping or resting.",1],
+["Your phone is on ___ bed.",["a","the","no article","an"],1,"The sentence refers to a particular piece of furniture.",1],
+["Her father is ___ hospital. (British English: receiving treatment)",["a","the","no article","an"],2,"In British English, 'in hospital' describes the purpose of receiving care.",3],
+["I went to ___ hospital to visit my friend. (American English)",["a","the","no article","an"],1,"In American English, 'the hospital' is usual for the particular building.",3],
+["He is at ___ work right now.",["a","the","no article","an"],2,"'At work' is a fixed expression referring to the activity or normal place of work.",1],
+["The lawyer went to ___ prison to interview a client.",["a","the","no article","an"],1,"The sentence refers to a particular prison building.",3],
+["The suspect was sent to ___ prison.",["a","the","no article","an"],2,"'Sent to prison' refers to the institution and its purpose, not simply the building.",3],
+["She goes to ___ university to study engineering.",["a","the","no article","an"],1,"American English commonly uses 'go to the university' for the institution; British English may omit the article when emphasizing student status.",3]
+]},
+{rule:"Possessive adjectives with body parts",items:[
+["Please wash ___ hands before dinner.",["the","your","a","an"],1,"Use a possessive adjective with body parts in ordinary situations.",1],
+["She hurt ___ knee while running.",["the","a","her","an"],2,"Use 'her' to show whose knee was hurt.",1],
+["My ___ hurts.",["head","a head","the head","heads"],0,"The possessive 'my' already determines the noun, so say 'my head'.",1],
+["He brushed ___ teeth before bed.",["the","a","his","an"],2,"Use the possessive adjective 'his' with body parts.",1],
+["The doctor examined ___ patient's shoulder.",["a","an","the","no article"],2,"The definite article is appropriate because the shoulder belongs to the identified patient.",3],
+["I washed ___ face after exercising.",["the","my","a","an"],1,"Use 'my' with a body part in an ordinary action.",1],
+["They raised ___ hands to ask questions.",["the","their","a","an"],1,"Use 'their' to identify whose hands.",1],
+["He injured ___ ankle during the game.",["the","his","a","an"],1,"Use the possessive adjective 'his'.",1],
+["She closed ___ eyes and took a deep breath.",["the","her","a","an"],1,"Use 'her' with the body part in this ordinary expression.",2],
+["The nurse checked ___ patient's temperature and examined the patient's arm.",["a","an","the","no article"],2,"'The patient' is a specific patient already identified in the sentence.",2]
+]},
+{rule:"Geographical names: country names and political areas",items:[
+["She was born in ___ United States.",["a","the","no article","an"],1,"Use 'the' with country names containing 'States'.",1],
+["They traveled to ___ Netherlands.",["a","the","no article","an"],1,"The established country name takes 'the'.",1],
+["He is from ___ India.",["a","the","no article","an"],2,"Most country names, including India, take no article.",1],
+["The official name includes ___ Federal Democratic Republic of Nepal.",["a","the","no article","an"],1,"Formal country names containing 'Republic' take 'the'.",3],
+["She works in ___ United Arab Emirates.",["a","the","no article","an"],1,"Use 'the' with 'United Arab Emirates'.",2],
+["They moved from ___ Brazil last year.",["a","the","no article","an"],2,"Brazil normally takes no article.",1],
+["He visited ___ Philippines in 2023.",["a","the","no article","an"],1,"The established country name is plural and takes 'the'.",2],
+["The conference is in ___ United Kingdom.",["a","the","no article","an"],1,"Use 'the' with 'United Kingdom'.",1],
+["She grew up in ___ South Korea.",["a","the","no article","an"],2,"South Korea normally takes no article.",2],
+["The treaty was signed by ___ Czech Republic.",["a","the","no article","an"],1,"Country names containing 'Republic' take 'the'.",2]
+]},
+{rule:"Geographical names: rivers, oceans, seas, canals, deserts, ranges and island groups",items:[
+["The ship crossed ___ Pacific Ocean.",["a","the","no article","an"],1,"Ocean names take 'the'.",1],
+["They sailed across ___ Nile.",["a","the","no article","an"],1,"River names normally take 'the'.",1],
+["The Sahara is ___ large desert in Africa.",["a","the","no article","an"],0,"Here 'a large desert' introduces one countable description; the proper name itself is 'the Sahara'.",3],
+["The hikers crossed ___ Himalayas.",["a","the","no article","an"],1,"Mountain ranges take 'the'.",1],
+["The ship passed through ___ Panama Canal.",["a","the","no article","an"],1,"Canal names normally take 'the'.",2],
+["They swam in ___ Mediterranean Sea.",["a","the","no article","an"],1,"Sea names normally take 'the'.",1],
+["The expedition crossed ___ Andes.",["a","the","no article","an"],1,"Mountain ranges take 'the'.",1],
+["The plane flew over ___ Atlantic.",["a","the","no article","an"],1,"Ocean names, including shortened forms such as 'the Atlantic', take 'the'.",1],
+["The boat traveled along ___ Koshi River.",["a","the","no article","an"],1,"River names generally take 'the'.",2],
+["They explored ___ Philippines by boat.",["a","the","no article","an"],1,"Names of island groups generally take 'the'.",2]
+]},
+{rule:"Geographical names: lakes, individual mountains, islands and regions",items:[
+["They climbed ___ Mount Everest.",["a","the","no article","an"],2,"Individual mountain names with 'Mount' normally take no article.",1],
+["We visited ___ Lake Ontario.",["a","the","no article","an"],2,"Lake names with 'Lake' before the name normally take no article.",1],
+["She lives on ___ Madagascar.",["a","the","no article","an"],2,"Individual island names such as Madagascar normally take no article.",2],
+["They traveled to ___ Middle East.",["a","the","no article","an"],1,"Use 'the' with regional names such as 'the Middle East'.",1],
+["The research station is in ___ Arctic.",["a","the","no article","an"],1,"Use 'the' with 'Arctic'.",1],
+["The city is south of ___ Atlanta.",["a","the","no article","an"],2,"A city name takes no article in this directional expression.",2],
+["We sailed on ___ Phewa Lake.",["a","the","no article","an"],2,"Individual lake names normally take no article when 'Lake' comes first.",2],
+["They traveled through ___ Midwest.",["a","the","no article","an"],1,"Use 'the' with 'Midwest'.",2],
+["The climbers reached ___ Matterhorn.",["a","the","no article","an"],1,"'The Matterhorn' is an established exception among individual mountain names.",3],
+["The island is north of ___ Equator.",["a","the","no article","an"],1,"Use 'the' with 'Equator'.",2]
+]},
+{rule:"Universities and schools: official names",items:[
+["She teaches at ___ University of North Georgia.",["a","the","no article","an"],1,"The established name 'University of North Georgia' takes 'the'.",2],
+["He graduated from ___ Harvard University.",["a","the","no article","an"],2,"Names such as Harvard University normally take no article.",1],
+["She studied at ___ Tribhuvan University.",["a","the","no article","an"],2,"The established name 'Tribhuvan University' normally takes no article.",2],
+["They applied to ___ University of Maryland.",["a","the","no article","an"],1,"Names beginning with 'University of...' commonly take 'the'.",2],
+["He attended ___ Georgetown University.",["a","the","no article","an"],2,"The official name 'Georgetown University' normally takes no article.",2],
+["She works at ___ University of Oklahoma.",["a","the","no article","an"],1,"The established name includes 'the'.",2],
+["He received a degree from ___ George Washington University.",["a","the","no article","an"],2,"The institution's established name normally takes no article.",2],
+["The student enrolled at ___ University of Texas at Austin.",["a","the","no article","an"],1,"Use 'the' with this 'University of...' name.",2],
+["She attended ___ Stanford University.",["a","the","no article","an"],2,"The name 'Stanford University' normally takes no article.",1],
+["The program is offered by ___ University of Cambridge.",["a","the","no article","an"],1,"The established name is 'the University of Cambridge'.",2]
+]},
+{rule:"Meaning contrasts: school, bed, sea, meals and sports",items:[
+["The children go to ___ school by bus every day.",["a","the","no article","an"],2,"'Go to school' means attend school as a student.",2],
+["I went to ___ school to collect my son's report.",["a","the","no article","an"],1,"The speaker means a particular school building.",2],
+["The toddler is still in ___.",["a bed","the bed","bed","an bed"],2,"'In bed' means resting or sleeping.",1],
+["Your phone is on ___ bed.",["a","the","no article","an"],1,"'On the bed' refers to a particular piece of furniture.",1],
+["Her father has been at ___ sea for weeks.",["a","the","no article","an"],2,"'At sea' is a fixed expression for being on the sea, often working or traveling.",2],
+["The goods were sent by ___.",["a sea","the sea","sea","an sea"],2,"'By sea' means using sea transport.",2],
+["___ sea was rough yesterday.",["A","The","No article","An"],1,"'The sea' refers to the physical sea as an identifiable environment.",2],
+["We usually have ___ breakfast at eight.",["a","the","no article","an"],2,"Meal names normally take no article when used generally.",1],
+["___ breakfast at the hotel was delicious.",["A","The","No article","An"],1,"The phrase identifies a particular breakfast.",2],
+["They play ___ football every weekend.",["a","the","no article","an"],2,"The name of the sport takes no article.",1]
+]},
+{rule:"Article decision process: singular countable nouns need a determiner",items:[
+["I bought ___ umbrella yesterday.",["a","an","the","no article"],1,"A singular countable noun needs a determiner. 'Umbrella' begins with a vowel sound, so use 'an'.",2],
+["She is reading ___ interesting book.",["a","an","the","no article"],1,"A singular countable noun needs a determiner; 'interesting' begins with a vowel sound.",2],
+["He wants ___ car that is reliable.",["a","an","the","no article"],0,"A singular countable noun needs a determiner. The car is not yet identified, so use 'a'.",2],
+["I need ___ pen on your desk.",["a","an","the","no article"],2,"The phrase 'on your desk' identifies a particular pen.",2],
+["She adopted ___ dog we met yesterday.",["a","an","the","no article"],2,"The clause identifies a specific dog, so use 'the'.",3],
+["He is ___ teacher.",["a","an","the","no article"],0,"A singular countable job noun normally takes a/an.",1],
+["I saw ___ elephant at the zoo.",["a","an","the","no article"],1,"A singular countable noun needs a determiner; 'elephant' begins with a vowel sound.",1],
+["They bought ___ house near the university.",["a","an","the","no article"],0,"The house is one nonspecific singular countable item, so use 'a'.",1],
+["___ book on the top shelf belongs to me.",["A","An","The","No article"],2,"The identifying phrase 'on the top shelf' points to a particular book.",2],
+["My brother is ___ honest person.",["a","an","the","no article"],1,"A singular countable noun needs a determiner, and 'honest' begins with a vowel sound.",2]
+]}
+];
+
+let quiz=[],index=0,selected=null,correct=0,points=0,level=1,answered=false,history=[],usedByRule=new Map();
+const $=id=>document.getElementById(id);
+function shuffle(a){let x=[...a];for(let i=x.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
+function startQuiz(){
+ quiz=shuffle(bank.map(group=>({rule:group.rule,items:group.items})));index=0;selected=null;correct=0;points=0;level=1;answered=false;history=[];usedByRule=new Map();
+ $("resultPanel").classList.add("hidden");$("quizPanel").classList.remove("hidden");$("startBtn").classList.add("hidden");$("checkBtn").classList.remove("hidden");$("nextBtn").classList.add("hidden");$("instruction").textContent="Choose the best answer, then select Check Answer. Correct answers increase the challenge level; an incorrect answer lowers it.";
+ render();
+}
+function render(){
+ const group=quiz[index];
+ const used=usedByRule.get(index)||[];
+ const available=group.items.map((q,i)=>({q,i})).filter(x=>!used.includes(x.i));
+ const target=Math.min(3,Math.max(1,level));
+ const closest=Math.min(...available.map(x=>Math.abs((x.q[4]||1)-target)));
+ const choices=available.filter(x=>Math.abs((x.q[4]||1)-target)===closest);
+ const picked=choices[Math.floor(Math.random()*choices.length)];
+ used.push(picked.i);usedByRule.set(index,used);
+ const q=picked.q;
+ const item={rule:group.rule,q:q[0],opts:q[1],ans:q[2],why:q[3],base:q[4]||1};
+ group.current=item;
+ selected=null;answered=false;
+ $("counter").textContent=(index+1)+" / "+quiz.length;$("correctCount").textContent=correct;$("score").textContent=index?Math.round(correct/index*100)+"%":"0%";$("level").textContent=level;$("bar").style.width=(index/quiz.length*100)+"%";
+ $("ruleLabel").textContent="Rule "+(index+1)+" of "+quiz.length+" · Repository question";$("ruleTitle").textContent=item.rule;$("questionText").textContent=item.q;
+ $("options").innerHTML="";
+ item.opts.forEach((opt,i)=>{let b=document.createElement("button");b.className="option";b.type="button";b.innerHTML='<span class="letter">'+String.fromCharCode(65+i)+'.</span><span></span>';b.querySelector("span:last-child").textContent=opt;b.addEventListener("click",()=>choose(i));$("options").appendChild(b)});
+ $("feedback").className="feedback";$("feedback").textContent="";$("checkBtn").disabled=true;$("checkBtn").classList.remove("hidden");$("nextBtn").classList.add("hidden");
+}
+function choose(i){if(answered)return;selected=i;[...$("options").children].forEach((b,j)=>b.classList.toggle("selected",i===j));$("checkBtn").disabled=false}
+function checkAnswer(){
+ if(selected===null||answered)return;answered=true;const item=quiz[index].current,good=selected===item.ans;
+ if(good){correct++;let earned=Math.max(1,level);points+=earned;level=Math.min(5,level+1)}else{level=Math.max(1,level-1)}
+ history.push({item,selected,good});
+ [...$("options").children].forEach((b,j)=>{b.disabled=true;if(j===item.ans)b.classList.add("correct");if(j===selected&&!good)b.classList.add("wrong")});
+ const fb=$("feedback");fb.className="feedback show "+(good?"good":"bad");
+ fb.innerHTML="<strong>"+(good?"Correct! Well done.":"Not quite. Let's review.")+"</strong>";
+ const p=document.createElement("p");p.textContent=(good?"You chose the correct answer. ":"The correct answer is “"+item.opts[item.ans]+".” ")+item.why;fb.appendChild(p);
+ const adapt=document.createElement("p");adapt.textContent=good?"Your next question will be more challenging.":"Your difficulty level has been adjusted so you can strengthen the rule.";fb.appendChild(adapt);
+ $("correctCount").textContent=correct;$("score").textContent=Math.round(correct/(index+1)*100)+"%";$("level").textContent=level;$("checkBtn").classList.add("hidden");$("nextBtn").classList.remove("hidden");$("nextBtn").textContent=index===quiz.length-1?"See Final Results":"Next Question";
+}
+function nextQuestion(){index++;if(index>=quiz.length){finish();return}render()}
+function finish(){
+ $("quizPanel").classList.add("hidden");$("resultPanel").classList.remove("hidden");let pct=Math.round(correct/quiz.length*100);
+ $("finalScore").textContent=pct+"%";$("finalCorrect").textContent=correct;$("finalTotal").textContent=quiz.length;$("finalPoints").textContent=points;
+ $("finalMessage").textContent=pct>=90?"Excellent work. You showed strong control of articles and noun types.":pct>=75?"Good work. Review the questions you missed and keep practising.":pct>=60?"A solid start. Review the feedback, especially for the rules you missed.":"Keep practising. Read each explanation and try another set. Your next attempt will use a new selection from the question repository.";
+ $("counter").textContent=quiz.length+" / "+quiz.length;$("score").textContent=pct+"%";$("bar").style.width="100%";
+ $("review").innerHTML="<h2>Answer review</h2>";
+ history.forEach((h,i)=>{let d=document.createElement("div");d.className="review-item";let title=document.createElement("strong");title.textContent=(i+1)+". "+h.item.rule+" · "+(h.good?"Correct":"Incorrect");let q=document.createElement("p");q.textContent=h.item.q;let ans=document.createElement("small");ans.textContent="Your answer: "+h.item.opts[h.selected]+" | Correct answer: "+h.item.opts[h.item.ans]+". "+h.item.why;d.append(title,q,ans);$("review").appendChild(d)});
+}
+$("startBtn").addEventListener("click",startQuiz);$("checkBtn").addEventListener("click",checkAnswer);$("nextBtn").addEventListener("click",nextQuestion);$("restartBtn").addEventListener("click",startQuiz);
+</script>
+</body>
+</html>
