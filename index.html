@@ -90,11 +90,19 @@ h1 {
   color: white;
   border-color: var(--blue);
 }
+.toolbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  flex: 1;
+  justify-content: flex-end;
+}
 .search-box {
   position: relative;
-  min-width: 240px;
+  min-width: 220px;
   flex: 1;
-  max-width: 320px;
+  max-width: 300px;
 }
 .search-box input {
   width: 100%;
@@ -110,6 +118,21 @@ h1 {
   border-color: var(--blue);
   background: white;
 }
+.reset-btn {
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--ink);
+  padding: 9px 13px;
+  border-radius: 10px;
+  font: 600 0.88rem inherit;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.reset-btn:hover {
+  border-color: var(--blue);
+  background: var(--blue-light);
+  color: var(--blue);
+}
 .section-header {
   display: flex;
   align-items: baseline;
@@ -122,9 +145,21 @@ h1 {
   font-size: 1.3rem;
   margin: 0;
 }
-.section-header span {
+.section-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
   color: var(--muted);
   font-size: 0.92rem;
+}
+.drag-hint {
+  font-size: 0.85rem;
+  color: var(--blue);
+  background: var(--blue-light);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: 600;
 }
 .grid {
   display: grid;
@@ -132,6 +167,7 @@ h1 {
   gap: 16px;
 }
 .card {
+  position: relative;
   background: white;
   border: 1px solid var(--line);
   border-radius: 14px;
@@ -141,13 +177,29 @@ h1 {
   justify-content: space-between;
   text-decoration: none;
   color: inherit;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  cursor: grab;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
   box-shadow: 0 2px 10px rgba(27, 49, 80, 0.03);
+  user-select: none;
 }
 .card:hover {
   transform: translateY(-2px);
   border-color: var(--blue);
   box-shadow: 0 8px 22px rgba(36, 87, 197, 0.1);
+}
+.card:active {
+  cursor: grabbing;
+}
+.card.dragging {
+  opacity: 0.45;
+  transform: scale(0.98);
+  border-style: dashed;
+  border-color: var(--blue);
+}
+.card.drag-over {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(36, 87, 197, 0.22);
+  transform: translateY(-2px);
 }
 .card-top {
   display: flex;
@@ -155,6 +207,28 @@ h1 {
   align-items: center;
   gap: 8px;
   margin-bottom: 10px;
+}
+.card-top-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.drag-handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: grab;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.drag-handle:hover {
+  background: #f1f4f9;
+  color: var(--ink);
 }
 .badge {
   font-size: 0.76rem;
@@ -251,6 +325,7 @@ footer {
 @media (max-width: 600px) {
   .hero { padding: 22px; }
   .search-box { max-width: 100%; }
+  .toolbar-right { justify-content: stretch; }
 }
 </style>
 </head>
@@ -259,7 +334,7 @@ footer {
   <header class="hero">
     <div class="kicker">ESL English Grammar Practice</div>
     <h1>Interactive Grammar Quizzes</h1>
-    <p class="lead">Choose a topic below to practice everyday and academic English. Each quiz includes clear explanations, practical examples, and instant feedback to help you build confidence step by step.</p>
+    <p class="lead">Choose a topic below to practice everyday and academic English. Drag any quiz card to arrange your own study order. Each quiz includes clear explanations, practical examples, and instant feedback.</p>
     <div class="controls">
       <div class="filters" role="group" aria-label="Filter quizzes by category">
         <button class="filter-btn active" data-filter="all">All Topics (22)</button>
@@ -268,24 +343,33 @@ footer {
         <button class="filter-btn" data-filter="vocab">Expressions &amp; Usage</button>
         <button class="filter-btn" data-filter="bonus">Essential ESL Topics</button>
       </div>
-      <div class="search-box">
-        <input type="search" id="searchInput" placeholder="Search a grammar topic..." aria-label="Search a grammar topic">
+      <div class="toolbar-right">
+        <div class="search-box">
+          <input type="search" id="searchInput" placeholder="Search a grammar topic..." aria-label="Search a grammar topic">
+        </div>
+        <button type="button" class="reset-btn" id="resetOrderBtn" title="Restore original quiz order">Reset Order</button>
       </div>
     </div>
   </header>
 
   <div class="section-header">
     <h2>Select a Quiz Topic</h2>
-    <span id="countLabel">Showing all 22 quizzes</span>
+    <div class="section-meta">
+      <span class="drag-hint">Drag cards to reorder</span>
+      <span id="countLabel">Showing all 22 quizzes</span>
+    </div>
   </div>
 
   <section class="grid" id="quizGrid">
     <!-- 1. Articles -->
-    <a class="card" href="articles_quiz.html" data-category="core" data-keywords="articles a an the zero definite indefinite">
+    <a class="card" draggable="true" href="articles_quiz.html" data-quiz-id="articles" data-category="core" data-keywords="articles a an the zero definite indefinite">
       <div>
         <div class="card-top">
           <span class="badge core">Parts of Speech</span>
-          <span class="level-tag">Beginner – Intermediate</span>
+          <div class="card-top-right">
+            <span class="level-tag">Beginner – Intermediate</span>
+            <span class="drag-handle" title="Drag to reorder" aria-hidden="true">&#8942;&#8942;</span>
+          </div>
         </div>
         <h3>Articles (A, An, The)</h3>
         <p>Learn when to use indefinite articles, the definite article, or no article at all.</p>
@@ -298,11 +382,14 @@ footer {
     </a>
 
     <!-- 2. Irregular Verbs -->
-    <a class="card" href="irregular_verbs_adaptive_quiz.html" data-category="core" data-keywords="irregular verbs v1 v2 v3 past simple participle">
+    <a class="card" draggable="true" href="irregular_verbs_adaptive_quiz.html" data-quiz-id="irregular-verbs" data-category="core" data-keywords="irregular verbs v1 v2 v3 past simple participle">
       <div>
         <div class="card-top">
           <span class="badge core">Verbs</span>
-          <span class="level-tag">All Levels (Adaptive)</span>
+          <div class="card-top-right">
+            <span class="level-tag">All Levels (Adaptive)</span>
+            <span class="drag-handle" title="Drag to reorder" aria-hidden="true">&#8942;&#8942;</span>
+          </div>
         </div>
         <h3>Irregular Verbs</h3>
         <p>Master base forms, past simple, and past participles with adaptive questions and a V1–V5 chart.</p>
@@ -315,11 +402,14 @@ footer {
     </a>
 
     <!-- 3. Tenses -->
-    <a class="card" href="tenses_quiz.html" data-category="core" data-keywords="tenses present past future continuous perfect simple">
+    <a class="card" draggable="true" href="tenses_quiz.html" data-quiz-id="tenses" data-category="core" data-keywords="tenses present past future continuous perfect simple">
       <div>
         <div class="card-top">
           <span class="badge core">Verbs</span>
-          <span class="level-tag">Beginner – Advanced</span>
+          <div class="card-top-right">
+            <span class="level-tag">Beginner – Advanced</span>
+            <span class="drag-handle" title="Drag to reorder" aria-hidden="true">&#8942;&#8942;</span>
+          </div>
         </div>
         <h3>Verb Tenses</h3>
         <p>Practice simple, continuous, and perfect tenses across past, present, and future time.</p>
@@ -332,11 +422,14 @@ footer {
     </a>
 
     <!-- 4. Adjectives -->
-    <a class="card" href="adjectives_quiz.html" data-category="core" data-keywords="adjectives comparative superlative order -ed -ing">
+    <a class="card" draggable="true" href="adjectives_quiz.html" data-quiz-id="adjectives" data-category="core" data-keywords="adjectives comparative superlative order -ed -ing">
       <div>
         <div class="card-top">
           <span class="badge core">Parts of Speech</span>
-          <span class="level-tag">Beginner – Intermediate</span>
+          <div class="card-top-right">
+            <span class="level-tag">Beginner – Intermediate</span>
+            <span class="drag-handle" title="Drag to reorder" aria-hidden="true">&#8942;&#8942;</span>
+          </div>
         </div>
         <h3>Adjectives</h3>
         <p>Practice describing nouns, adjective order, -ed/-ing endings, and comparatives/superlatives.</p>
@@ -349,11 +442,14 @@ footer {
     </a>
 
     <!-- 5. Adverbs -->
-    <a class="card" href="adverbs_quiz.html" data-category="core" data-keywords="adverbs frequency manner degree placement">
+    <a class="card" draggable="true" href="adverbs_quiz.html" data-quiz-id="adverbs" data-category="core" data-keywords="adverbs frequency manner degree placement">
       <div>
         <div class="card-top">
           <span class="badge core">Parts of Speech</span>
-          <span class="level-tag">Beginner – Intermediate</span>
+          <div class="card-top-right">
+            <span class="level-tag">Beginner – Intermediate</span>
+            <span class="drag-handle" title="Drag to reorder" aria-hidden="true">&#8942;&#8942;</span>
+          </div>
         </div>
         <h3>Adverbs</h3>
         <p>Learn how to modify verbs and adjectives, and place adverbs of frequency naturally.</p>
@@ -366,11 +462,14 @@ footer {
     </a>
 
     <!-- 6. Prepositions -->
-    <a class="card" href="prepositions_quiz.html" data-category="core" data-keywords="prepositions in on at time place movement">
+    <a class="card" draggable="true" href="prepositions_quiz.html" data-quiz-id="prepositions" data-category="core" data-keywords="prepositions in on at time place movement">
       <div>
         <div class="card-top">
           <span class="badge core">Parts of Speech</span>
-          <span class="level-tag">Beginner – Intermediate</span>
+          <div class="card-top-right">
+            <span class="level-tag">Beginner – Intermediate</span>
+            <span class="drag-handle" title="Drag to reorder" aria-hidden="true">&#8942;&#8942;</span>
+          </div>
         </div>
         <h3>Prepositions</h3>
         <p>Choose the right prepositions of time, place, direction, and common word combinations.</p>
@@ -383,11 +482,14 @@ footer {
     </a>
 
     <!-- 7. Gerunds and Infinitives -->
-    <a class="card" href="gerunds_infinitives_quiz.html" data-category="core" data-keywords="gerunds infinitives -ing to verb patterns">
+    <a class="card" draggable="true" href="gerunds_infinitives_quiz.html" data-quiz-id="gerunds-infinitives" data-category="core" data-keywords="gerunds infinitives -ing to verb patterns">
       <div>
         <div class="card-top">
           <span class="badge core">Verbs</span>
-          <span class="level-tag">Intermediate</span>
+          <div class="card-top-right">
+            <span class="level-tag">Intermediate</span>
+            <span class="drag-handle" title="Drag to reorder" aria-hidden="true">&#8942;&#8942;</span>
+          </div>
         </div>
         <h3>Gerunds and Infinitives</h3>
         <p>Know when a verb should be followed by an -ing form or "to + base verb."</p>
@@ -400,11 +502,14 @@ footer {
     </a>
 
     <!-- 8. Voice (Active and Passive) -->
-    <a class="card" href="voice_active_passive_quiz.html" data-category="structure" data-keywords="voice active passive by agent">
+    <a class="card" draggable="true" href="voice_active_passive_quiz.html" data-quiz-id="voice-active-passive" data-category="structure" data-keywords="voice active passive by agent">
       <div>
         <div class="card-top">
           <span class="badge structure">Sentence Structure</span>
-          <span class="level-tag">Intermediate</span>
+          <div class="card-top-right">
+            <span class="level-tag">Intermediate</span>
+            <span class="drag-handle" title="Drag to reorder" aria-hidden="true">&#8942;&#8942;</span>
+          </div>
         </div>
         <h3>Active &amp; Passive Voice</h3>
         <p>Transform active sentences into passive ones and recognize when passive voice is best.</p>
@@ -417,11 +522,14 @@ footer {
     </a>
 
     <!-- 9. Relative Clauses -->
-    <a class="card" href="relative_clauses_quiz.html" data-category="structure" data-keywords="relative clauses who whom whose which that where">
+    <a class="card" draggable="true" href="relative_clauses_quiz.html" data-quiz-id="relative-clauses" data-category="structure" data-keywords="relative clauses who whom whose which that where">
       <div>
         <div class="card-top">
           <span class="badge structure">Clauses</span>
-          <span class="level-tag">Intermediate – Advanced</span>
+          <div class="card-top-right">
+            <span class="level-tag">Intermediate – Advanced</span>
+            <span class="drag-handle" title="Drag to reorder" aria-hidden="true">&#8942;&#8942;</span>
+          </div>
         </div>
         <h3>Relative Clauses</h3>
         <p>Connect ideas smoothly using who, whom, whose, which, that, and where.</p>
@@ -434,11 +542,14 @@ footer {
     </a>
 
     <!-- 10. Sentence Structure -->
-    <a class="card" href="sentence_structure_quiz.html" data-category="structure" data-keywords="sentence structure simple compound complex fragments run-on">
+    <a class="card" draggable="true" href="sentence_structure_quiz.html" data-quiz-id="sentence-structure" data-category="structure" data-keywords="sentence structure simple compound complex fragments run-on">
       <div>
         <div class="card-top">
           <span class="badge structure">Sentences</span>
-          <span class="level-tag">Beginner – Advanced</span>
+          <div class="card-top-right">
+            <span class="level-tag">Beginner – Advanced</span>
+            <span class="drag-handle" title="Drag to reorder" aria-hidden="true">&#8942;&#8942;</span>
+          </div>
         </div>
         <h3>Sentence Structure</h3>
         <p>Build clear simple, compound, and complex sentences while avoiding fragments and run-ons.</p>
@@ -451,11 +562,14 @@ footer {
     </a>
 
     <!-- 11. Conjunctions -->
-    <a class="card" href="conjunctions_quiz.html" data-category="structure" data-keywords="conjunctions and but so because although fanboys">
+    <a class="card" draggable="true" href="conjunctions_quiz.html" data-quiz-id="conjunctions" data-category="structure" data-keywords="conjunctions and but so because although fanboys">
       <div>
         <div class="card-top">
           <span class="badge structure">Connectors</span>
-          <span class="level-tag">Beginner – Intermediate</span>
+          <div class="card-top-right">
+            <span class="level-tag">Beginner – Intermediate</span>
+            <span class="drag-handle" title="Drag to reorder" aria-hidden="true">&#8942;&#8942;</span>
+          </div>
         </div>
         <h3>Conjunctions</h3>
         <p>Link words and clauses accurately with coordinating, subordinating, and correlative conjunctions.</p>
@@ -468,11 +582,14 @@ footer {
     </a>
 
     <!-- 12. Tag Questions -->
-    <a class="card" href="tag_questions_quiz.html" data-category="structure" data-keywords="tag questions isn't it don't you auxiliary">
+    <a class="card" draggable="true" href="tag_questions_quiz.html" data-quiz-id="tag-questions" data-category="structure" data-keywords="tag questions isn't it don't you auxiliary">
       <div>
         <div class="card-top">
           <span class="badge structure">Questions</span>
-          <span class="level-tag">Elementary – Intermediate</span>
+          <div class="card-top-right">
+            <span class="level-tag">Elementary – Intermediate</span>
+            <span class="drag-handle" title="Drag to reorder" aria-hidden="true">&#8942;&#8942;</span>
+          </div>
         </div>
         <h3>Tag Questions</h3>
         <p>Practice matching positive and negative statements with the right short question endings.</p>
@@ -485,11 +602,14 @@ footer {
     </a>
 
     <!-- 13. Punctuation -->
-    <a class="card" href="punctuation_quiz.html" data-category="structure" data-keywords="punctuation comma apostrophe semicolon period quotation marks">
+    <a class="card" draggable="true" href="punctuation_quiz.html" data-quiz-id="punctuation" data-category="structure" data-keywords="punctuation comma apostrophe semicolon period quotation marks">
       <div>
         <div class="card-top">
           <span class="badge structure">Writing Mechanics</span>
-          <span class="level-tag">Beginner – Advanced</span>
+          <div class="card-top-right">
+            <span class="level-tag">Beginner – Advanced</span>
+            <span class="drag-handle" title="Drag to reorder" aria-hidden="true">&#8942;&#8942;</span>
+          </div>
         </div>
         <h3>Punctuation</h3>
         <p>Master commas, apostrophes, semicolons, colons, and quotation marks in clear writing.</p>
@@ -502,11 +622,14 @@ footer {
     </a>
 
     <!-- 14. Phrasal Verbs -->
-    <a class="card" href="phrasal_verbs_quiz.html" data-category="vocab" data-keywords="phrasal verbs give up look after turn on separable">
+    <a class="card" draggable="true" href="phrasal_verbs_quiz.html" data-quiz-id="phrasal-verbs" data-category="vocab" data-keywords="phrasal verbs give up look after turn on separable">
       <div>
         <div class="card-top">
           <span class="badge vocab">Expressions</span>
-          <span class="level-tag">Intermediate – Advanced</span>
+          <div class="card-top-right">
+            <span class="level-tag">Intermediate – Advanced</span>
+            <span class="drag-handle" title="Drag to reorder" aria-hidden="true">&#8942;&#8942;</span>
+          </div>
         </div>
         <h3>Phrasal Verbs</h3>
         <p>Understand common verb + preposition/adverb combinations used in everyday conversation.</p>
@@ -519,11 +642,14 @@ footer {
     </a>
 
     <!-- 15. Idioms -->
-    <a class="card" href="idioms_quiz.html" data-category="vocab" data-keywords="idioms expressions figurative meaning">
+    <a class="card" draggable="true" href="idioms_quiz.html" data-quiz-id="idioms" data-category="vocab" data-keywords="idioms expressions figurative meaning">
       <div>
         <div class="card-top">
           <span class="badge vocab">Expressions</span>
-          <span class="level-tag">Intermediate – Advanced</span>
+          <div class="card-top-right">
+            <span class="level-tag">Intermediate – Advanced</span>
+            <span class="drag-handle" title="Drag to reorder" aria-hidden="true">&#8942;&#8942;</span>
+          </div>
         </div>
         <h3>Common English Idioms</h3>
         <p>Learn the real meanings behind popular figurative expressions used by native speakers.</p>
@@ -536,11 +662,14 @@ footer {
     </a>
 
     <!-- 16. Slang & Informal English -->
-    <a class="card" href="slang_informal_english_quiz.html" data-category="vocab" data-keywords="slang informal casual spoken english">
+    <a class="card" draggable="true" href="slang_informal_english_quiz.html" data-quiz-id="slang-informal" data-category="vocab" data-keywords="slang informal casual spoken english">
       <div>
         <div class="card-top">
           <span class="badge vocab">Spoken English</span>
-          <span class="level-tag">Intermediate – Advanced</span>
+          <div class="card-top-right">
+            <span class="level-tag">Intermediate – Advanced</span>
+            <span class="drag-handle" title="Drag to reorder" aria-hidden="true">&#8942;&#8942;</span>
+          </div>
         </div>
         <h3>Everyday Slang &amp; Casual Phrases</h3>
         <p>Recognize modern, informal expressions heard in movies, social media, and casual chats.</p>
@@ -554,11 +683,14 @@ footer {
 
     <!-- BONUS ESSENTIAL ESL TOPICS -->
     <!-- 17. Subject-Verb Agreement -->
-    <a class="card" href="subject_verb_agreement_quiz.html" data-category="bonus" data-keywords="subject verb agreement singular plural">
+    <a class="card" draggable="true" href="subject_verb_agreement_quiz.html" data-quiz-id="subject-verb-agreement" data-category="bonus" data-keywords="subject verb agreement singular plural">
       <div>
         <div class="card-top">
           <span class="badge bonus">Essential ESL</span>
-          <span class="level-tag">Beginner – Intermediate</span>
+          <div class="card-top-right">
+            <span class="level-tag">Beginner – Intermediate</span>
+            <span class="drag-handle" title="Drag to reorder" aria-hidden="true">&#8942;&#8942;</span>
+          </div>
         </div>
         <h3>Subject-Verb Agreement</h3>
         <p>Match singular and plural subjects with the correct verb forms, even in tricky sentences.</p>
@@ -571,11 +703,14 @@ footer {
     </a>
 
     <!-- 18. Modal Verbs -->
-    <a class="card" href="modal_verbs_quiz.html" data-category="bonus" data-keywords="modal verbs can could should must might would">
+    <a class="card" draggable="true" href="modal_verbs_quiz.html" data-quiz-id="modal-verbs" data-category="bonus" data-keywords="modal verbs can could should must might would">
       <div>
         <div class="card-top">
           <span class="badge bonus">Essential ESL</span>
-          <span class="level-tag">Beginner – Intermediate</span>
+          <div class="card-top-right">
+            <span class="level-tag">Beginner – Intermediate</span>
+            <span class="drag-handle" title="Drag to reorder" aria-hidden="true">&#8942;&#8942;</span>
+          </div>
         </div>
         <h3>Modal Verbs</h3>
         <p>Express ability, polite requests, advice, obligation, and possibility with modal verbs.</p>
@@ -588,11 +723,14 @@ footer {
     </a>
 
     <!-- 19. Conditionals (If-Clauses) -->
-    <a class="card" href="conditionals_quiz.html" data-category="bonus" data-keywords="conditionals if clauses zero first second third">
+    <a class="card" draggable="true" href="conditionals_quiz.html" data-quiz-id="conditionals" data-category="bonus" data-keywords="conditionals if clauses zero first second third">
       <div>
         <div class="card-top">
           <span class="badge bonus">Essential ESL</span>
-          <span class="level-tag">Intermediate – Advanced</span>
+          <div class="card-top-right">
+            <span class="level-tag">Intermediate – Advanced</span>
+            <span class="drag-handle" title="Drag to reorder" aria-hidden="true">&#8942;&#8942;</span>
+          </div>
         </div>
         <h3>Conditionals (If-Clauses)</h3>
         <p>Practice zero, first, second, and third conditionals for real and imaginary situations.</p>
@@ -605,11 +743,14 @@ footer {
     </a>
 
     <!-- 20. Countable & Uncountable Nouns -->
-    <a class="card" href="countable_uncountable_nouns_quiz.html" data-category="bonus" data-keywords="nouns countable uncountable quantifiers much many some any">
+    <a class="card" draggable="true" href="countable_uncountable_nouns_quiz.html" data-quiz-id="countable-uncountable-nouns" data-category="bonus" data-keywords="nouns countable uncountable quantifiers much many some any">
       <div>
         <div class="card-top">
           <span class="badge bonus">Essential ESL</span>
-          <span class="level-tag">Beginner – Intermediate</span>
+          <div class="card-top-right">
+            <span class="level-tag">Beginner – Intermediate</span>
+            <span class="drag-handle" title="Drag to reorder" aria-hidden="true">&#8942;&#8942;</span>
+          </div>
         </div>
         <h3>Countable &amp; Uncountable Nouns</h3>
         <p>Use quantifiers like much, many, some, any, a few, and a little accurately.</p>
@@ -622,11 +763,14 @@ footer {
     </a>
 
     <!-- 21. Pronouns & Possessives -->
-    <a class="card" href="pronouns_possessives_quiz.html" data-category="bonus" data-keywords="pronouns subject object possessive reflexive">
+    <a class="card" draggable="true" href="pronouns_possessives_quiz.html" data-quiz-id="pronouns-possessives" data-category="bonus" data-keywords="pronouns subject object possessive reflexive">
       <div>
         <div class="card-top">
           <span class="badge bonus">Essential ESL</span>
-          <span class="level-tag">Beginner</span>
+          <div class="card-top-right">
+            <span class="level-tag">Beginner</span>
+            <span class="drag-handle" title="Drag to reorder" aria-hidden="true">&#8942;&#8942;</span>
+          </div>
         </div>
         <h3>Pronouns &amp; Possessives</h3>
         <p>Distinguish subject, object, possessive, and reflexive pronouns (e.g., its vs. it's).</p>
@@ -639,11 +783,14 @@ footer {
     </a>
 
     <!-- 22. Reported Speech -->
-    <a class="card" href="reported_speech_quiz.html" data-category="bonus" data-keywords="reported indirect speech say tell ask">
+    <a class="card" draggable="true" href="reported_speech_quiz.html" data-quiz-id="reported-speech" data-category="bonus" data-keywords="reported indirect speech say tell ask">
       <div>
         <div class="card-top">
           <span class="badge bonus">Essential ESL</span>
-          <span class="level-tag">Intermediate – Advanced</span>
+          <div class="card-top-right">
+            <span class="level-tag">Intermediate – Advanced</span>
+            <span class="drag-handle" title="Drag to reorder" aria-hidden="true">&#8942;&#8942;</span>
+          </div>
         </div>
         <h3>Reported (Indirect) Speech</h3>
         <p>Report what someone else said by shifting verb tenses, pronouns, and time expressions.</p>
@@ -680,14 +827,64 @@ footer {
 </main>
 
 <script>
+const STORAGE_KEY = "esl_grammar_quiz_order_v1";
+const quizGrid = document.getElementById("quizGrid");
 const filterBtns = document.querySelectorAll(".filter-btn");
-const cards = document.querySelectorAll(".card");
 const searchInput = document.getElementById("searchInput");
+const resetOrderBtn = document.getElementById("resetOrderBtn");
 const countLabel = document.getElementById("countLabel");
 
 let activeCategory = "all";
+let draggedCard = null;
+let didDrag = false;
+
+function getCards() {
+  return Array.from(quizGrid.querySelectorAll(".card"));
+}
+
+const initialOrder = getCards().map(card => card.dataset.quizId);
+
+function applyOrder(orderIds) {
+  const cardMap = new Map(getCards().map(card => [card.dataset.quizId, card]));
+  orderIds.forEach(id => {
+    const card = cardMap.get(id);
+    if (card) quizGrid.appendChild(card);
+  });
+  getCards().forEach(card => {
+    if (!orderIds.includes(card.dataset.quizId)) {
+      quizGrid.appendChild(card);
+    }
+  });
+}
+
+function saveOrder() {
+  const currentIds = getCards().map(card => card.dataset.quizId);
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(currentIds));
+  } catch (err) {
+    // Ignore storage quota or private mode errors
+  }
+}
+
+function loadSavedOrder() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const savedIds = JSON.parse(raw);
+    if (Array.isArray(savedIds) && savedIds.length > 0) {
+      applyOrder(savedIds);
+    }
+  } catch (err) {
+    // Ignore malformed saved state
+  }
+}
+
+function clearDragHighlights() {
+  getCards().forEach(card => card.classList.remove("drag-over"));
+}
 
 function updateDisplay() {
+  const cards = getCards();
   const query = searchInput.value.trim().toLowerCase();
   let visibleCount = 0;
 
@@ -710,6 +907,70 @@ function updateDisplay() {
     : `Showing ${visibleCount} of ${cards.length} quizzes`;
 }
 
+quizGrid.addEventListener("dragstart", e => {
+  const card = e.target.closest(".card");
+  if (!card) return;
+  draggedCard = card;
+  didDrag = true;
+  card.classList.add("dragging");
+  if (e.dataTransfer) {
+    e.dataTransfer.effectAllowed = "move";
+    e.dataTransfer.setData("text/plain", card.dataset.quizId || "");
+  }
+});
+
+quizGrid.addEventListener("dragover", e => {
+  e.preventDefault();
+  if (!draggedCard) return;
+  if (e.dataTransfer) {
+    e.dataTransfer.dropEffect = "move";
+  }
+
+  const targetCard = e.target.closest(".card");
+  clearDragHighlights();
+
+  if (targetCard && targetCard !== draggedCard && !targetCard.classList.contains("hidden")) {
+    targetCard.classList.add("drag-over");
+    const rect = targetCard.getBoundingClientRect();
+    const afterTarget =
+      (e.clientY - rect.top) > rect.height / 2 ||
+      (Math.abs(e.clientY - rect.top) <= rect.height * 0.25 && (e.clientX - rect.left) > rect.width / 2);
+
+    if (afterTarget) {
+      targetCard.after(draggedCard);
+    } else {
+      targetCard.before(draggedCard);
+    }
+  }
+});
+
+quizGrid.addEventListener("drop", e => {
+  e.preventDefault();
+  clearDragHighlights();
+  if (draggedCard) {
+    saveOrder();
+  }
+});
+
+quizGrid.addEventListener("dragend", () => {
+  if (draggedCard) {
+    draggedCard.classList.remove("dragging");
+    draggedCard = null;
+  }
+  clearDragHighlights();
+  saveOrder();
+  setTimeout(() => {
+    didDrag = false;
+  }, 50);
+});
+
+// Prevent accidental navigation right after finishing a drag gesture
+quizGrid.addEventListener("click", e => {
+  if (didDrag) {
+    e.preventDefault();
+  }
+});
+
 filterBtns.forEach(btn => {
   btn.addEventListener("click", () => {
     filterBtns.forEach(b => b.classList.remove("active"));
@@ -720,6 +981,19 @@ filterBtns.forEach(btn => {
 });
 
 searchInput.addEventListener("input", updateDisplay);
+
+resetOrderBtn.addEventListener("click", () => {
+  applyOrder(initialOrder);
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+  } catch (err) {
+    // Ignore storage errors
+  }
+  updateDisplay();
+});
+
+loadSavedOrder();
+updateDisplay();
 </script>
 </body>
 </html>
