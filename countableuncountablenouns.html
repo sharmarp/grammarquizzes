@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Countable & Uncountable Nouns: Beginner to College-Ready ESL Guide</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #eff6ff;
+      --secondary: #0f172a;
+      --text: #334155;
+      --text-muted: #64748b;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --success-bg: #f0fdf4;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --radius: 12px;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: white;
+      padding: 3rem 1.5rem;
+      text-align: center;
+    }
+
+    header .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 1rem;
+    }
+
+    header h1 {
+      font-size: clamp(1.8rem, 4vw, 2.75rem);
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+      line-height: 1.2;
+    }
+
+    header p {
+      max-width: 720px;
+      margin: 0 auto;
+      font-size: 1.1rem;
+      color: #dbeafe;
+    }
+
+    /* Layout Grid */
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1.25rem;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+      nav.sidebar {
+        position: static !important;
+      }
+    }
+
+    /* Sticky Navigation */
+    nav.sidebar {
+      position: sticky;
+      top: 1.5rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    nav.sidebar h3 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    nav.sidebar ul {
+      list-style: none;
+    }
+
+    nav.sidebar li {
+      margin-bottom: 0.4rem;
+    }
+
+    nav.sidebar a {
+      display: block;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 0.45rem 0.75rem;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+
+    nav.sidebar a:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    /* Main Content Cards */
+    main {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    section.card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .level-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.25rem 0.7rem;
+      border-radius: 6px;
+      margin-bottom: 0.6rem;
+    }
+
+    .level-1 { background: #dcfce7; color: #166534; }
+    .level-2 { background: #e0f2fe; color: #075985; }
+    .level-3 { background: #fef3c7; color: #92400e; }
+    .level-4 { background: #f3e8ff; color: #6b21a8; }
+
+    h2 {
+      font-size: 1.65rem;
+      color: var(--secondary);
+      margin-bottom: 0.75rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+
+    h3 {
+      font-size: 1.25rem;
+      color: var(--secondary);
+      margin: 1.5rem 0 0.65rem;
+    }
+
+    h4 {
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+      margin: 1.1rem 0 0.4rem;
+    }
+
+    p {
+      margin-bottom: 0.9rem;
+    }
+
+    ul.clean-list, ol.clean-list {
+      margin: 0.5rem 0 1rem 1.5rem;
+    }
+
+    ul.clean-list li, ol.clean-list li {
+      margin-bottom: 0.4rem;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0 1.5rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: var(--secondary);
+      font-weight: 700;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 0.7rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    /* Callout Boxes */
+    .callout {
+      padding: 1rem 1.25rem;
+      border-radius: 8px;
+      margin: 1rem 0;
+      border-left: 4px solid;
+    }
+
+    .callout.tip {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+
+    .callout.warning {
+      background: var(--warning-bg);
+      border-color: var(--warning);
+    }
+
+    /* Correct / Incorrect Grid */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    @media (max-width: 650px) {
+      .compare-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .box-incorrect {
+      background: var(--danger-bg);
+      border: 1px solid #fecaca;
+      border-left: 4px solid var(--danger);
+      padding: 1rem;
+      border-radius: 8px;
+    }
+
+    .box-correct {
+      background: var(--success-bg);
+      border: 1px solid #bbf7d0;
+      border-left: 4px solid var(--success);
+      padding: 1rem;
+      border-radius: 8px;
+    }
+
+    .box-incorrect strong.label { color: var(--danger); display: block; margin-bottom: 0.4rem; }
+    .box-correct strong.label { color: var(--success); display: block; margin-bottom: 0.4rem; }
+
+    /* Pills */
+    .yes { color: var(--success); font-weight: 700; }
+    .no { color: var(--danger); font-weight: 700; }
+
+    /* Interactive Practice Quiz */
+    .quiz-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .quiz-box h4 {
+      margin-top: 0;
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .quiz-item {
+      margin-bottom: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .quiz-item:last-of-type {
+      border-bottom: none;
+    }
+
+    .quiz-item select, .quiz-item input[type="text"] {
+      padding: 0.35rem 0.6rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      background: white;
+      color: var(--secondary);
+    }
+
+    .feedback {
+      display: inline-block;
+      margin-left: 0.6rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .feedback.right { color: var(--success); }
+    .feedback.wrong { color: var(--danger); }
+
+    button.btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.95rem;
+      margin-right: 0.5rem;
+      transition: background 0.15s;
+    }
+
+    button.btn:hover {
+      background: var(--primary-dark);
+    }
+
+    button.btn-outline {
+      background: white;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    button.btn-outline:hover {
+      background: var(--primary-light);
+    }
+
+    .answer-key {
+      display: none;
+      margin-top: 1rem;
+      padding: 1rem;
+      background: white;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <span class="badge">Complete ESL Grammar Curriculum • CEFR A1 to C1</span>
+    <h1>Countable &amp; Uncountable Nouns</h1>
+    <p>A structured pathway from foundational English definitions to college-level academic writing—complete with rules, examples, common error fixes, and interactive self-checks.</p>
+  </header>
+
+  <div class="container">
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" aria-label="Course Sections">
+      <h3>Course Roadmap</h3>
+      <ul>
+        <li><a href="#objectives">🎯 Learning Objectives</a></li>
+        <li><a href="#part1">Part 1: Beginner Foundations</a></li>
+        <li><a href="#part2">Part 2: Elementary–Intermediate</a></li>
+        <li><a href="#part3">Part 3: Intermediate Mastery</a></li>
+        <li><a href="#part4">Part 4: College-Ready Writing</a></li>
+        <li><a href="#final-assessment">🎓 Final College Readiness Test</a></li>
+      </ul>
+    </nav>
+
+    <!-- Main Learning Modules -->
+    <main>
+
+      <!-- Learning Objectives -->
+      <section id="objectives" class="card">
+        <h2>🎯 Learning Objectives</h2>
+        <p>By completing this learning module, you will be able to:</p>
+        <ol class="clean-list">
+          <li><strong>Classify nouns</strong> accurately as countable or uncountable.</li>
+          <li><strong>Form singular and plural</strong> countable nouns (including irregular plurals).</li>
+          <li><strong>Apply articles</strong> (<em>a, an, the,</em> or zero article) based on specificity and sound.</li>
+          <li><strong>Select accurate quantifiers</strong> (<em>much, many, some, any, few, a few, little, a little, several, enough</em>).</li>
+          <li><strong>Maintain subject-verb agreement</strong> with uncountable and collective category nouns.</li>
+          <li><strong>Use partitive expressions</strong> (units and containers) to measure uncountable nouns.</li>
+          <li><strong>Distinguish dual-meaning nouns</strong> that shift between countable and uncountable senses.</li>
+          <li><strong>Edit and write academic paragraphs</strong> free of common noun-quantifier errors.</li>
+        </ol>
+      </section>
+
+      <!-- PART 1: BEGINNER LEVEL -->
+      <section id="part1" class="card">
+        <span class="level-tag level-1">Part 1 • Beginner Level (CEFR A1–A2)</span>
+        <h2>Building Your Foundation</h2>
+
+        <h3>Lesson 1: What is a Noun?</h3>
+        <p>A <strong>noun</strong> is a word that names a person, place, animal, thing, or idea.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Category</th><th>Examples</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Person</strong></td><td>teacher, student, doctor, engineer</td></tr>
+              <tr><td><strong>Place</strong></td><td>school, city, library, university</td></tr>
+              <tr><td><strong>Animal</strong></td><td>dog, cat, bird, elephant</td></tr>
+              <tr><td><strong>Thing</strong></td><td>book, phone, table, computer</td></tr>
+              <tr><td><strong>Idea</strong></td><td>love, happiness, freedom, time</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>In English grammar, nouns are divided into two core groups: <strong>Countable Nouns</strong> and <strong>Uncountable Nouns</strong>.</p>
+
+        <h3>Lesson 2: Countable Nouns</h3>
+        <p>A <strong>countable noun</strong> refers to items we can count individually using numbers (<em>one, two, three...</em>).</p>
+        <ul class="clean-list">
+          <li>🍎 <strong>Apple:</strong> one apple, two apples, three apples</li>
+          <li>📚 <strong>Book:</strong> one book, two books, three books</li>
+          <li>🪑 <strong>Chair:</strong> one chair, two chairs, four chairs</li>
+          <li>🐶 <strong>Dog:</strong> one dog, two dogs, three dogs</li>
+        </ul>
+
+        <h4>Four Essential Rules for Countable Nouns</h4>
+        <ol class="clean-list">
+          <li><strong>They have singular and plural forms:</strong> Most add <em>-s</em> or <em>-es</em>, while irregular nouns change spelling.</li>
+          <li><strong>Use <em>a</em> or <em>an</em> with singular countable nouns:</strong> Use <strong>a</strong> before consonant <em>sounds</em> (<em>a book, a university</em>) and <strong>an</strong> before vowel <em>sounds</em> (<em>an apple, an honest man</em>).</li>
+          <li><strong>Use numbers directly:</strong> <em>three students, five chairs, twenty houses.</em></li>
+          <li><strong>Use <em>many</em> in questions and negatives (or formal affirmatives):</strong> <em>How many students are in your class? I don't have many friends here.</em></li>
+        </ol>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Singular</th><th>Plural (Regular)</th><th>Singular</th><th>Plural (Irregular)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>book</td><td>books</td><td>child</td><td>children</td></tr>
+              <tr><td>student</td><td>students</td><td>man</td><td>men</td></tr>
+              <tr><td>box</td><td>boxes</td><td>woman</td><td>women</td></tr>
+              <tr><td>baby</td><td>babies</td><td>tooth / foot</td><td>teeth / feet</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Lesson 3: Uncountable Nouns</h3>
+        <p>An <strong>uncountable noun</strong> refers to substances, liquids, abstract concepts, or mass categories that cannot be counted as separate individual units.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Category</th><th>Common Uncountable Examples</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Liquids &amp; Gases</strong></td><td>water, milk, oil, juice, coffee, air, oxygen</td></tr>
+              <tr><td><strong>Food &amp; Grains</strong></td><td>rice, bread, butter, cheese, sugar, flour, meat</td></tr>
+              <tr><td><strong>Materials</strong></td><td>wood, gold, silver, plastic, glass, paper</td></tr>
+              <tr><td><strong>Abstract Ideas</strong></td><td>love, happiness, knowledge, patience, honesty</td></tr>
+              <tr><td><strong>Information &amp; Study</strong></td><td>information, advice, news, homework, research</td></tr>
+              <tr><td><strong>Weather</strong></td><td>rain, snow, sunshine, wind, fog</td></tr>
+              <tr><td><strong>General Categories</strong></td><td>furniture, equipment, luggage, baggage, money, traffic</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="compare-grid">
+          <div class="box-incorrect">
+            <strong class="label">❌ Incorrect</strong>
+            <ul>
+              <li>I need <strong>an</strong> information.</li>
+              <li>She gave me useful <strong>informations</strong>.</li>
+              <li>We bought new <strong>furnitures</strong>.</li>
+              <li>How <strong>many</strong> water do you drink?</li>
+            </ul>
+          </div>
+          <div class="box-correct">
+            <strong class="label">✅ Correct</strong>
+            <ul>
+              <li>I need <strong>some</strong> information.</li>
+              <li>She gave me useful <strong>information</strong>.</li>
+              <li>We bought new <strong>furniture</strong>.</li>
+              <li>How <strong>much</strong> water do you drink?</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>Lesson 4: How to Count Uncountable Nouns</h3>
+        <p>To express quantity with uncountable nouns, place a <strong>countable unit or container</strong> before <em>of</em>. Notice that the <strong>unit</strong> becomes plural, never the uncountable noun.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Uncountable Noun</th><th>Singular Unit Expression</th><th>Plural Unit Expression</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>water / milk</td><td>a glass of water / a bottle of milk</td><td>two <strong>glasses</strong> of water / three <strong>bottles</strong> of milk</td></tr>
+              <tr><td>rice / flour</td><td>a bowl of rice / a bag of flour</td><td>two <strong>bowls</strong> of rice / four <strong>bags</strong> of flour</td></tr>
+              <tr><td>bread / sugar</td><td>a loaf (or slice) of bread / a spoonful of sugar</td><td>two <strong>loaves</strong> of bread / two <strong>spoonfuls</strong> of sugar</td></tr>
+              <tr><td>advice / information</td><td>a piece of advice / a piece of information</td><td>several <strong>pieces</strong> of advice / two <strong>pieces</strong> of information</td></tr>
+              <tr><td>furniture / equipment</td><td>a piece of furniture / a piece of equipment</td><td>three <strong>pieces</strong> of furniture / five <strong>pieces</strong> of equipment</td></tr>
+              <tr><td>paper / luggage</td><td>a sheet of paper / a piece (or bag) of luggage</td><td>ten <strong>sheets</strong> of paper / two <strong>bags</strong> of luggage</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Quiz 1 -->
+        <div class="quiz-box" id="quiz1">
+          <h4>✏️ Quick Check 1: Beginner Foundations</h4>
+          <div class="quiz-item">
+            1. I need to buy <select data-ans="some"><option value="">-- choose --</option><option value="a">a</option><option value="some">some</option><option value="many">many</option></select> bread and three <select data-ans="apples"><option value="">-- choose --</option><option value="apple">apple</option><option value="apples">apples</option></select>.
+            <span class="feedback"></span>
+          </div>
+          <div class="quiz-item">
+            2. How <select data-ans="much"><option value="">-- choose --</option><option value="many">many</option><option value="much">much</option></select> luggage are you taking on the trip?
+            <span class="feedback"></span>
+          </div>
+          <div class="quiz-item">
+            3. My professor gave me two helpful <select data-ans="pieces of advice"><option value="">-- choose --</option><option value="advices">advices</option><option value="pieces of advice">pieces of advice</option><option value="advice">advice</option></select>.
+            <span class="feedback"></span>
+          </div>
+          <button class="btn" onclick="checkQuiz('quiz1')">Check Answers</button>
+        </div>
+      </section>
+
+      <!-- PART 2: ELEMENTARY TO INTERMEDIATE -->
+      <section id="part2" class="card">
+        <span class="level-tag level-2">Part 2 • Elementary to Intermediate (CEFR A2–B1)</span>
+        <h2>Quantifiers, Verbs &amp; Dual-Meaning Nouns</h2>
+
+        <h3>Lesson 5: Quantifiers Master Chart</h3>
+        <p>Quantifiers tell us <em>how much</em> or <em>how many</em> of something exists.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Quantifier</th><th>Plural Countable</th><th>Uncountable</th><th>Meaning &amp; Nuance</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>many</strong></td><td class="yes">Yes</td><td class="no">No</td><td>A large number (common in questions/negatives)</td></tr>
+              <tr><td><strong>much</strong></td><td class="no">No</td><td class="yes">Yes</td><td>A large amount (common in questions/negatives)</td></tr>
+              <tr><td><strong>a few</strong></td><td class="yes">Yes</td><td class="no">No</td><td>Some, a small number (<strong>positive</strong> tone)</td></tr>
+              <tr><td><strong>few</strong></td><td class="yes">Yes</td><td class="no">No</td><td>Almost none, not enough (<strong>negative</strong> tone)</td></tr>
+              <tr><td><strong>a little</strong></td><td class="no">No</td><td class="yes">Yes</td><td>Some, a small amount (<strong>positive</strong> tone)</td></tr>
+              <tr><td><strong>little</strong></td><td class="no">No</td><td class="yes">Yes</td><td>Almost none, not enough (<strong>negative</strong> tone)</td></tr>
+              <tr><td><strong>some</strong></td><td class="yes">Yes</td><td class="yes">Yes</td><td>Affirmative sentences; also offers &amp; polite requests</td></tr>
+              <tr><td><strong>any</strong></td><td class="yes">Yes</td><td class="yes">Yes</td><td>Questions and negative sentences</td></tr>
+              <tr><td><strong>a lot of / lots of</strong></td><td class="yes">Yes</td><td class="yes">Yes</td><td>Large number or amount (neutral/conversational)</td></tr>
+              <tr><td><strong>plenty of / enough</strong></td><td class="yes">Yes</td><td class="yes">Yes</td><td>More than sufficient / sufficient quantity</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout tip">
+          <strong>Tone Tip (Few vs. A Few / Little vs. A Little):</strong><br>
+          • <em>"We have <strong>a little</strong> time before class."</em> → Good news! We aren't late.<br>
+          • <em>"We have <strong>little</strong> time before class."</em> → Bad news! We must hurry.
+        </div>
+
+        <h3>Lesson 6: Subject-Verb Agreement</h3>
+        <p>Uncountable nouns <strong>always take singular verbs</strong> (<em>is, was, has, takes</em>)—even if the noun refers to many items inside a category.</p>
+        <div class="compare-grid">
+          <div class="box-incorrect">
+            <strong class="label">❌ Incorrect Plural Verb</strong>
+            <ul>
+              <li>The news <strong>are</strong> surprising today.</li>
+              <li>The laboratory equipment <strong>were</strong> expensive.</li>
+              <li>Her advice <strong>have</strong> helped me.</li>
+            </ul>
+          </div>
+          <div class="box-correct">
+            <strong class="label">✅ Correct Singular Verb</strong>
+            <ul>
+              <li>The news <strong>is</strong> surprising today.</li>
+              <li>The laboratory equipment <strong>was</strong> expensive.</li>
+              <li>Her advice <strong>has</strong> helped me.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>Lesson 7: Nouns That Can Be Both Countable and Uncountable</h3>
+        <p>Many English nouns shift from uncountable (general substance/concept) to countable (individual units, servings, or specific instances).</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Noun</th><th>Uncountable Sense (General / Mass)</th><th>Countable Sense (Specific / Individual)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Coffee / Tea</strong></td><td>I drink <strong>coffee</strong> every morning.</td><td>We ordered <strong>two coffees</strong>. (two cups)</td></tr>
+              <tr><td><strong>Chicken / Fish</strong></td><td>I ate <strong>chicken</strong> for dinner. (meat)</td><td>There are <strong>three chickens</strong> on the farm. (animals)</td></tr>
+              <tr><td><strong>Paper</strong></td><td>I need <strong>some paper</strong> to print on. (material)</td><td>She published <strong>two research papers</strong>. (articles)</td></tr>
+              <tr><td><strong>Glass</strong></td><td><strong>Glass</strong> breaks easily. (material)</td><td>Please bring <strong>three glasses</strong>. (drinking cups)</td></tr>
+              <tr><td><strong>Experience</strong></td><td>He has ten years of <strong>experience</strong>. (skill/background)</td><td>Studying abroad was <strong>an unforgettable experience</strong>. (event)</td></tr>
+              <tr><td><strong>Time</strong></td><td>I don't have <strong>much time</strong>. (clock/duration)</td><td>I visited New York <strong>three times</strong>. (occasions)</td></tr>
+              <tr><td><strong>Work</strong></td><td>I have a lot of <strong>work</strong> today. (labor/tasks)</td><td>Shakespeare's <strong>works</strong> are studied worldwide. (artistic creations)</td></tr>
+              <tr><td><strong>Room</strong></td><td>Is there <strong>room</strong> for one more person? (space)</td><td>Our apartment has <strong>three rooms</strong>. (enclosed areas)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Quiz 2 -->
+        <div class="quiz-box" id="quiz2">
+          <h4>✏️ Quick Check 2: Intermediate Nuances</h4>
+          <div class="quiz-item">
+            1. Unfortunately, <select data-ans="few"><option value="">-- choose --</option><option value="a few">a few</option><option value="few">few</option></select> students passed the exam because it was extremely difficult.
+            <span class="feedback"></span>
+          </div>
+          <div class="quiz-item">
+            2. The information on those websites <select data-ans="is"><option value="">-- choose --</option><option value="is">is</option><option value="are">are</option></select> outdated.
+            <span class="feedback"></span>
+          </div>
+          <div class="quiz-item">
+            3. Would you like <select data-ans="some"><option value="">-- choose --</option><option value="some">some</option><option value="any">any</option></select> tea while you wait?
+            <span class="feedback"></span>
+          </div>
+          <button class="btn" onclick="checkQuiz('quiz2')">Check Answers</button>
+        </div>
+      </section>
+
+      <!-- PART 3: INTERMEDIATE LEVEL -->
+      <section id="part3" class="card">
+        <span class="level-tag level-3">Part 3 • Intermediate Level (CEFR B1–B2)</span>
+        <h2>Articles, Common Error Patterns &amp; Partitives</h2>
+
+        <h3>Lesson 8: Articles with Countable and Uncountable Nouns</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Article</th><th>When to Use</th><th>Examples</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>a / an</strong></td>
+                <td>Singular countable nouns (non-specific, first mention). Based on <strong>pronunciation</strong>, not spelling.</td>
+                <td>• She bought <strong>a</strong> computer.<br>• He is <strong>an</strong> honest man. (silent <em>h</em>)<br>• I attend <strong>a</strong> university. (starts with /j/ sound)</td>
+              </tr>
+              <tr>
+                <td><strong>the</strong></td>
+                <td>Both countable and uncountable nouns when the listener knows the <strong>specific</strong> item.</td>
+                <td>• <strong>The</strong> book on the table is mine.<br>• <strong>The</strong> water in this bottle is cold.<br>• <strong>The</strong> advice you gave me worked.</td>
+              </tr>
+              <tr>
+                <td><strong>Zero Article (Ø)</strong></td>
+                <td>Plural countable nouns and uncountable nouns when speaking <strong>in general</strong>.</td>
+                <td>• <strong>Books</strong> are essential for learning.<br>• <strong>Water</strong> is necessary for life.<br>• <strong>Education</strong> shapes society.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Lesson 9: Top 10 High-Frequency ESL Errors</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>❌ Common Mistake</th><th>✅ Corrected Sentence</th><th>Grammar Reason</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>I need <s>an advice</s>.</td><td>I need <strong>some advice</strong> / <strong>a piece of advice</strong>.</td><td><em>Advice</em> is uncountable; never use <em>a/an</em>.</td></tr>
+              <tr><td>She has <s>many money</s>.</td><td>She has <strong>a lot of money</strong>.</td><td>Use <em>much</em> or <em>a lot of</em> with uncountables.</td></tr>
+              <tr><td>There are <s>many furniture</s>.</td><td>There is <strong>a lot of furniture</strong>.</td><td><em>Furniture</em> is singular &amp; uncountable.</td></tr>
+              <tr><td>I have <s>three homeworks</s>.</td><td>I have <strong>three homework assignments</strong>.</td><td>Count the unit (<em>assignments</em>), not <em>homework</em>.</td></tr>
+              <tr><td>He gave me <s>two informations</s>.</td><td>He gave me <strong>two pieces of information</strong>.</td><td><em>Information</em> has no plural <em>-s</em>.</td></tr>
+              <tr><td>How <s>many water</s> do you drink?</td><td>How <strong>much water</strong> do you drink?</td><td>Use <em>much</em> for uncountable liquids.</td></tr>
+              <tr><td>The news <s>are</s> good.</td><td>The news <strong>is</strong> good.</td><td><em>News</em> ends in <em>-s</em> but is singular uncountable.</td></tr>
+              <tr><td>I bought <s>a bread</s>.</td><td>I bought <strong>a loaf of bread</strong>.</td><td>Use a container/shape unit for food masses.</td></tr>
+              <tr><td>She has <s>much friends</s>.</td><td>She has <strong>many friends</strong>.</td><td><em>Friends</em> is plural countable.</td></tr>
+              <tr><td>We need <s>a new equipment</s>.</td><td>We need <strong>new equipment</strong> / <strong>a piece of equipment</strong>.</td><td><em>Equipment</em> is an uncountable category noun.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Lesson 10: Expanded Partitive &amp; Measurement Expressions</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Partitive Expression</th><th>Collocations</th><th>Partitive Expression</th><th>Collocations</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>a piece / bit of</strong></td><td>advice, information, news, evidence</td><td><strong>a slice / loaf of</strong></td><td>bread, cake, cheese, pizza</td></tr>
+              <tr><td><strong>an item of</strong></td><td>furniture, clothing, news</td><td><strong>a bar of</strong></td><td>chocolate, soap, gold</td></tr>
+              <tr><td><strong>a drop of</strong></td><td>water, oil, rain, blood</td><td><strong>a grain of</strong></td><td>rice, sand, salt, truth</td></tr>
+              <tr><td><strong>a sheet of</strong></td><td>paper, ice, metal</td><td><strong>an amount / quantity of</strong></td><td>money, water, data, energy</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PART 4: COLLEGE-LEVEL GRAMMAR -->
+      <section id="part4" class="card">
+        <span class="level-tag level-4">Part 4 • College-Ready &amp; Academic English (CEFR B2–C1)</span>
+        <h2>Academic Writing &amp; Advanced Distinctions</h2>
+
+        <h3>Lesson 11: Academic &amp; Abstract Uncountable Nouns</h3>
+        <p>University essays, lab reports, and research papers rely heavily on abstract uncountable nouns. Pluralizing these words is one of the most noticeable errors in undergraduate ESL writing.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Academic Noun</th><th>❌ Incorrect Academic Usage</th><th>✅ College-Ready Academic Usage</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Evidence</strong></td><td>The researchers gathered <s>many evidences</s>.</td><td>The researchers gathered <strong>substantial evidence</strong>.</td></tr>
+              <tr><td><strong>Research</strong></td><td>Previous <s>researches</s> show a correlation.</td><td>Previous <strong>research</strong> shows (or <strong>research studies</strong> show) a correlation.</td></tr>
+              <tr><td><strong>Feedback</strong></td><td>Students received <s>several useful feedbacks</s>.</td><td>Students received <strong>a great deal of useful feedback</strong>.</td></tr>
+              <tr><td><strong>Literature</strong></td><td><s>The literatures</s> on climate change are vast.</td><td><strong>The literature</strong> on climate change is vast.</td></tr>
+              <tr><td><strong>Progress</strong></td><td>The team made <s>many progresses</s>.</td><td>The team made <strong>significant progress</strong>.</td></tr>
+              <tr><td><strong>Accommodation</strong></td><td>Campus <s>accommodations</s> are limited. (US)</td><td>Campus <strong>accommodation</strong> is limited. (Note: plural is used in US housing contexts, singular in UK/general academic English).</td></tr>
+              <tr><td><strong>Access / Employment</strong></td><td><s>Accesses</s> to healthcare improved.</td><td><strong>Access</strong> to healthcare improved.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Lesson 12: Formal Quantifier Precision</h3>
+        <p>In college writing, replace informal quantifiers like <em>a lot of</em> or <em>lots of</em> with precise academic equivalents:</p>
+        <ul class="clean-list">
+          <li><strong>With Uncountable Nouns:</strong> <em>a great deal of, a large amount of, a substantial amount of, considerable</em><br>
+          <em>Example:</em> "The study required <strong>a considerable amount of funding</strong>."</li>
+          <li><strong>With Plural Countable Nouns:</strong> <em>a large number of, a significant number of, numerous, several</em><br>
+          <em>Example:</em> "<strong>Numerous studies</strong> have confirmed this hypothesis."</li>
+        </ul>
+
+        <div class="callout warning">
+          <strong>Critical College Grammar Trap: "A number of" vs. "The number of"</strong><br>
+          • <strong>A number of</strong> students <strong>are</strong> conducting field research. (Meaning = <em>several/many</em> → <strong>Plural verb</strong>)<br>
+          • <strong>The number of</strong> international students <strong>is</strong> increasing. (Meaning = <em>one single statistic</em> → <strong>Singular verb</strong>)
+        </div>
+
+        <h3>Lesson 13: Collective Category Nouns &amp; Commonly Confused Pairs</h3>
+        <p>Category nouns group diverse items under a single uncountable umbrella: <em>machinery, stationery, cutlery, jewelry, baggage, luggage, furniture, equipment, clothing</em>.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Word 1</th><th>Grammar &amp; Meaning</th><th>Word 2</th><th>Grammar &amp; Meaning</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Stationery</strong></td><td>Uncountable noun: office/writing paper &amp; supplies</td><td><strong>Stationary</strong></td><td>Adjective: not moving, standing still</td></tr>
+              <tr><td><strong>Advice</strong></td><td>Uncountable noun: guidance or recommendations</td><td><strong>Advise</strong></td><td>Verb: to give guidance</td></tr>
+              <tr><td><strong>Practice</strong></td><td>Uncountable noun: repeated exercise or custom</td><td><strong>Practise</strong></td><td>Verb (UK spelling): to perform repeatedly</td></tr>
+              <tr><td><strong>News</strong></td><td>Uncountable noun: broadcast or reported events</td><td><strong>Newspaper</strong></td><td>Countable noun: a physical or digital publication</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Lesson 14: Editing Academic Paragraphs (Before &amp; After)</h3>
+        <p>Compare how replacing informal or ungrammatical countable forms elevates an undergraduate paragraph to college-level prose:</p>
+        <div class="compare-grid">
+          <div class="box-incorrect">
+            <strong class="label">❌ Draft Paragraph (6 Grammar Errors)</strong>
+            <p>The student collected <strong>many informations</strong> from peer-reviewed journals. She also received <strong>several advices</strong> from her faculty advisor. <strong>These advices</strong> helped her design <strong>many researches</strong>. Finally, the laboratory provided <strong>new equipments</strong> so she could gather <strong>accurate evidences</strong>.</p>
+          </div>
+          <div class="box-correct">
+            <strong class="label">✅ College-Ready Revision</strong>
+            <p>The student collected <strong>a great deal of information</strong> from peer-reviewed journals. She also received <strong>several pieces of advice</strong> from her faculty advisor. <strong>This advice</strong> helped her design <strong>multiple research studies</strong>. Finally, the laboratory provided <strong>new equipment</strong> so she could gather <strong>accurate evidence</strong>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- FINAL COLLEGE READINESS ASSESSMENT -->
+      <section id="final-assessment" class="card">
+        <h2>🎓 Final College-Readiness Assessment</h2>
+        <p>Test your mastery across all four levels. Select the best option to complete each academic sentence, then check your score.</p>
+
+        <div class="quiz-box" id="finalQuiz">
+          <div class="quiz-item">
+            1. The number of students enrolling in online courses <select data-ans="has"><option value="">-- choose --</option><option value="has">has</option><option value="have">have</option></select> grown steadily over the past decade.
+            <span class="feedback"></span>
+          </div>
+          <div class="quiz-item">
+            2. Before submitting your thesis, you should ask your advisor for <select data-ans="feedback"><option value="">-- choose --</option><option value="a feedback">a feedback</option><option value="feedback">feedback</option><option value="feedbacks">feedbacks</option></select>.
+            <span class="feedback"></span>
+          </div>
+          <div class="quiz-item">
+            3. We cannot publish the report yet because we have <select data-ans="little"><option value="">-- choose --</option><option value="few">few</option><option value="a few">a few</option><option value="little">little</option></select> empirical evidence to support the claim.
+            <span class="feedback"></span>
+          </div>
+          <div class="quiz-item">
+            4. <select data-ans="A large amount of"><option value="">-- choose --</option><option value="A large number of">A large number of</option><option value="A large amount of">A large amount of</option><option value="Many">Many</option></select> funding is required to upgrade the university's laboratory equipment.
+            <span class="feedback"></span>
+          </div>
+          <div class="quiz-item">
+            5. Although <select data-ans="education"><option value="">-- choose --</option><option value="the education">the education</option><option value="an education">an education</option><option value="education">education</option></select> is a universal human right, access remains unequal in rural regions.
+            <span class="feedback"></span>
+          </div>
+          <div class="quiz-item">
+            6. The department ordered ten boxes of office <select data-ans="stationery"><option value="">-- choose --</option><option value="stationery">stationery</option><option value="stationeries">stationeries</option><option value="stationary">stationary</option></select> for the fall semester.
+            <span class="feedback"></span>
+          </div>
+
+          <button class="btn" onclick="checkQuiz('finalQuiz')">Grade My Assessment</button>
+          <button class="btn btn-outline" onclick="toggleAnswerKey()">Show Detailed Answer Key</button>
+
+          <div class="answer-key" id="answerKey">
+            <h4>📋 Detailed Answer Key &amp; Explanations</h4>
+            <ol class="clean-list">
+              <li><strong>has:</strong> <em>"The number of..."</em> refers to a single numerical figure, requiring a singular verb.</li>
+              <li><strong>feedback:</strong> <em>Feedback</em> is an uncountable abstract noun (never takes <em>a/an</em> or plural <em>-s</em>).</li>
+              <li><strong>little:</strong> <em>Evidence</em> is uncountable, and the context ("cannot publish yet") indicates an insufficient, negative amount (<em>little</em> rather than <em>a little</em>).</li>
+              <li><strong>A large amount of:</strong> <em>Funding</em> is uncountable; <em>amount</em> pairs with uncountable nouns while <em>number/many</em> pair with plural countables.</li>
+              <li><strong>education:</strong> Speaking about education as a general concept requires the zero article (Ø).</li>
+              <li><strong>stationery:</strong> Spelled with an <em>-e-</em> for writing materials (uncountable); <em>stationary</em> with an <em>-a-</em> means "not moving."</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer>
+    ESL Academic Grammar Module • Built for Beginner-to-College Progression
+  </footer>
+
+  <script>
+    function checkQuiz(containerId) {
+      const container = document.getElementById(containerId);
+      const items = container.querySelectorAll('.quiz-item');
+      items.forEach(item => {
+        const selects = item.querySelectorAll('select');
+        const feedback = item.querySelector('.feedback');
+        let allCorrect = true;
+        let allAnswered = true;
+
+        selects.forEach(sel => {
+          if (!sel.value) allAnswered = false;
+          if (sel.value !== sel.dataset.ans) allCorrect = false;
+        });
+
+        if (!allAnswered) {
+          feedback.textContent = '⚠️ Please select an option.';
+          feedback.className = 'feedback wrong';
+        } else if (allCorrect) {
+          feedback.textContent = '✅ Correct!';
+          feedback.className = 'feedback right';
+        } else {
+          const expected = Array.from(selects).map(s => s.dataset.ans).join(' / ');
+          feedback.textContent = `❌ Incorrect (Answer: ${expected})`;
+          feedback.className = 'feedback wrong';
+        }
+      });
+    }
+
+    function toggleAnswerKey() {
+      const key = document.getElementById('answerKey');
+      key.style.display = key.style.display === 'block' ? 'none' : 'block';
+    }
+  </script>
+</body>
+</html>

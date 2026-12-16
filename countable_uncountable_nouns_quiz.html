@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adaptive 13-Topic Quiz: Countable & Uncountable Nouns</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #eff6ff;
+      --secondary: #0f172a;
+      --text: #334155;
+      --text-muted: #64748b;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --success-bg: #f0fdf4;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --radius: 12px;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.06), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 3rem;
+    }
+
+    /* Header with Top-Right Link */
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: white;
+      padding: 1.5rem 2rem 2.5rem;
+      position: relative;
+    }
+
+    .top-bar {
+      max-width: 1000px;
+      margin: 0 auto 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .quiz-counter-badge {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #ffffff;
+      color: #1e3a8a;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.5rem 1.1rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .back-link:hover {
+      background: #eff6ff;
+      transform: translateY(-1px);
+    }
+
+    .header-content {
+      max-width: 1000px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .header-content h1 {
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+
+    .header-content p {
+      color: #dbeafe;
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: 1.02rem;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 920px;
+      margin: -1.5rem auto 0;
+      padding: 0 1.25rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Dashboard Bar */
+    .dashboard {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .stats {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .stat-item strong {
+      display: block;
+      font-size: 1.25rem;
+      color: var(--secondary);
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.5rem;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 10%;
+      transition: width 0.3s ease;
+    }
+
+    /* Question Cards */
+    .question-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease;
+    }
+
+    .question-card.correct-card {
+      border-left: 5px solid var(--success);
+      background: #fcfffd;
+    }
+
+    .question-card.wrong-card {
+      border-left: 5px solid var(--danger);
+      background: #fffcfc;
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .topic-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary-dark);
+      background: var(--primary-light);
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+    }
+
+    .diff-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    .diff-1 { background: #dcfce7; color: #166534; }
+    .diff-2 { background: #fef3c7; color: #92400e; }
+    .diff-3 { background: #f3e8ff; color: #6b21a8; }
+
+    .q-prompt {
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--secondary);
+      margin-bottom: 1rem;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.65rem;
+    }
+
+    label.option-label {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.65rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.96rem;
+      transition: all 0.15s ease;
+      background: #ffffff;
+    }
+
+    label.option-label:hover {
+      background: var(--primary-light);
+      border-color: #93c5fd;
+    }
+
+    label.option-label input[type="radio"] {
+      accent-color: var(--primary);
+      width: 16px;
+      height: 16px;
+    }
+
+    .explanation {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+
+    .explanation.show {
+      display: block;
+    }
+
+    .explanation.ok {
+      background: var(--success-bg);
+      color: #14532d;
+      border: 1px solid #bbf7d0;
+    }
+
+    .explanation.err {
+      background: var(--danger-bg);
+      color: #7f1d1d;
+      border: 1px solid #fecaca;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1.75rem;
+      padding: 1.5rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .btn:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    .btn-success {
+      background: var(--success);
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: #15803d;
+    }
+
+    .btn-outline {
+      background: white;
+      color: var(--text);
+      border: 1px solid #cbd5e1;
+    }
+
+    .btn-outline:hover {
+      background: #f1f5f9;
+    }
+
+    /* Summary Modal / Banner */
+    .summary-banner {
+      display: none;
+      background: #ffffff;
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin-top: 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .summary-banner h2 {
+      color: var(--secondary);
+      margin-bottom: 0.5rem;
+    }
+
+    .history-list {
+      list-style: none;
+      margin: 1rem auto;
+      max-width: 500px;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+
+    .history-list li {
+      padding: 0.45rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="top-bar">
+      <span class="quiz-counter-badge" id="quizCounterBadge">Adaptive Quiz 1 of 10</span>
+      <a href="countableuncountablenouns.html" class="back-link">← Back to Study Guide</a>
+    </div>
+    <div class="header-content">
+      <h1>13-Topic Adaptive Noun Mastery Quiz</h1>
+      <p>Each quiz pulls 1 question from every topic (Lessons 1–13). Answer a topic correctly, and its difficulty automatically levels up on your next quiz!</p>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Progress Dashboard -->
+    <div class="dashboard">
+      <div class="stats">
+        <div class="stat-item">
+          Current Quiz
+          <strong id="statQuizNum">1 / 10</strong>
+        </div>
+        <div class="stat-item">
+          Last Score
+          <strong id="statLastScore">—</strong>
+        </div>
+        <div class="stat-item">
+          College-Level Topics Unlocked
+          <strong id="statMastered">0 / 13</strong>
+        </div>
+      </div>
+      <div class="progress-bar-wrap" aria-label="10-Quiz Progress">
+        <div class="progress-bar-fill" id="progressBar"></div>
+      </div>
+    </div>
+
+    <!-- Quiz Questions Container -->
+    <form id="quizForm" onsubmit="return false;"></form>
+
+    <!-- Action Controls -->
+    <div class="controls">
+      <div>
+        <button type="button" class="btn" id="submitBtn" onclick="gradeCurrentQuiz()">Submit &amp; Grade Quiz</button>
+        <button type="button" class="btn btn-success" id="nextQuizBtn" onclick="loadNextQuiz()" style="display:none;">Start Next Adaptive Quiz →</button>
+      </div>
+      <button type="button" class="btn btn-outline" onclick="resetAllProgress()">Reset 10-Quiz Series</button>
+    </div>
+
+    <!-- Final 10-Quiz Series Summary -->
+    <div class="summary-banner" id="finalSummary">
+      <h2>🎓 10-Quiz Series Complete!</h2>
+      <p>Here is your performance across all 10 adaptive quizzes:</p>
+      <ul class="history-list" id="historyList"></ul>
+      <button type="button" class="btn" onclick="resetAllProgress()">Start a New 10-Quiz Series</button>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Question Bank: 13 Topics, each with 3 Difficulty Levels:
+     * Level 1 = Beginner, Level 2 = Intermediate, Level 3 = College-Ready
+     * Multiple variations per level ensure variety across 10 quizzes.
+     */
+    const QUESTION_BANK = [
+      {
+        topicId: 1,
+        topicName: "Topic 1: What is a Noun?",
+        levels: {
+          1: [
+            {
+              q: "Which word in this list is an abstract idea noun?",
+              options: ["happiness", "teacher", "table", "elephant"],
+              ans: 0,
+              exp: "'Happiness' names an abstract idea or feeling, whereas the others name a person, thing, or animal."
+            },
+            {
+              q: "Identify the noun that names a place:",
+              options: ["university", "freedom", "doctor", "phone"],
+              ans: 0,
+              exp: "'University' names a location/place."
+            }
+          ],
+          2: [
+            {
+              q: "In the sentence 'Honesty builds trust in every relationship,' which words function as abstract nouns?",
+              options: ["Honesty, trust, relationship", "builds, every", "Honesty, builds", "trust, every"],
+              ans: 0,
+              exp: "'Honesty,' 'trust,' and 'relationship' are all non-physical concepts (abstract nouns)."
+            }
+          ],
+          3: [
+            {
+              q: "In academic prose, which noun below represents an uncountable abstract concept rather than a concrete entity?",
+              options: ["methodology", "criterion", "apparatus", "phenomenon"],
+              ans: 0,
+              exp: "'Methodology' (as a system of principles) is frequently used as an abstract concept, while criterion, apparatus, and phenomenon have specific countable forms."
+            }
+          ]
+        }
+      },
+      {
+        topicId: 2,
+        topicName: "Topic 2: Countable Nouns",
+        levels: {
+          1: [
+            {
+              q: "What is the correct plural form of 'child'?",
+              options: ["children", "childs", "childrens", "childes"],
+              ans: 0,
+              exp: "'Child' has an irregular plural form: 'children'."
+            },
+            {
+              q: "Choose the correct plural form: 'There are five _____ in the room.'",
+              options: ["women", "womans", "woman", "womens"],
+              ans: 0,
+              exp: "The irregular plural of 'woman' is 'women'."
+            }
+          ],
+          2: [
+            {
+              q: "Which sentence uses countable noun rules accurately?",
+              options: [
+                "How many teeth did the dentist examine?",
+                "How much teeth did the dentist examine?",
+                "There are ten tooths on the chart.",
+                "She bought a new apples."
+              ],
+              ans: 0,
+              exp: "'Teeth' is the plural countable form of 'tooth' and pairs with 'how many'."
+            }
+          ],
+          3: [
+            {
+              q: "Select the grammatically accurate academic sentence using irregular count nouns:",
+              options: [
+                "Several hypotheses were tested using multiple criteria.",
+                "Several hypothesis were tested using much criteria.",
+                "Many criterias were applied to the data.",
+                "Each phenomena was documented carefully."
+              ],
+              ans: 0,
+              exp: "'Hypotheses' (plural of hypothesis) and 'criteria' (plural of criterion) are correct academic plural countable nouns."
+            }
+          ]
+        }
+      },
+      {
+        topicId: 3,
+        topicName: "Topic 3: Uncountable Nouns",
+        levels: {
+          1: [
+            {
+              q: "Which of the following is an uncountable noun?",
+              options: ["rice", "apple", "chair", "book"],
+              ans: 0,
+              exp: "'Rice' is a mass grain noun and cannot be counted individually as 'one rice, two rices'."
+            },
+            {
+              q: "Choose the correct sentence:",
+              options: [
+                "I need some water.",
+                "I need a water.",
+                "I need two waters.",
+                "I need many water."
+              ],
+              ans: 0,
+              exp: "'Water' is uncountable; use 'some' rather than 'a' or plural '-s'."
+            }
+          ],
+          2: [
+            {
+              q: "Identify the sentence that treats uncountable nouns correctly:",
+              options: [
+                "We bought new furniture for the living room.",
+                "We bought new furnitures for the living room.",
+                "She gave me an useful information.",
+                "He has many homework tonight."
+              ],
+              ans: 0,
+              exp: "'Furniture' is an uncountable category noun and never takes a plural '-s'."
+            }
+          ],
+          3: [
+            {
+              q: "Which revision fixes the uncountable noun error in 'The storm caused severe damages to the infrastructure'?",
+              options: [
+                "The storm caused severe damage to the infrastructure.",
+                "The storm caused many damages to the infrastructures.",
+                "The storm caused a severe damage to infrastructure.",
+                "The storm caused several damages to the infrastructure."
+              ],
+              ans: 0,
+              exp: "In standard English, physical harm to property is uncountable ('damage'). ('Damages' refers only to legal financial compensation)."
+            }
+          ]
+        }
+      },
+      {
+        topicId: 4,
+        topicName: "Topic 4: Counting Uncountable Nouns",
+        levels: {
+          1: [
+            {
+              q: "Complete the phrase: 'I drank two _____ of water after running.'",
+              options: ["glasses", "glass", "waters", "pieces"],
+              ans: 0,
+              exp: "The container 'glass' becomes plural ('glasses'), while 'water' stays singular."
+            },
+            {
+              q: "Which expression correctly counts bread?",
+              options: ["a loaf of bread", "a bread", "two breads", "a grain of bread"],
+              ans: 0,
+              exp: "Bread is measured in loaves or slices ('a loaf of bread')."
+            }
+          ],
+          2: [
+            {
+              q: "Choose the best unit expression: 'The university purchased five _____ of laboratory equipment.'",
+              options: ["pieces", "equipments", "items of equipments", "bars"],
+              ans: 0,
+              exp: "Count 'equipment' using 'pieces of equipment'—never pluralize 'equipment'."
+            }
+          ],
+          3: [
+            {
+              q: "Which academic sentence correctly quantifies an uncountable noun using a partitive structure?",
+              options: [
+                "Two distinct strands of evidence emerged from the longitudinal study.",
+                "Two distinct evidences emerged from the longitudinal study.",
+                "Several pieces of evidences supported the thesis.",
+                "A large number of research was cited."
+              ],
+              ans: 0,
+              exp: "'Strands of evidence' or 'pieces of evidence' properly quantifies the uncountable noun 'evidence'."
+            }
+          ]
+        }
+      },
+      {
+        topicId: 5,
+        topicName: "Topic 5: Quantifiers (Much, Many, Few, Little)",
+        levels: {
+          1: [
+            {
+              q: "How _____ money do you have in your wallet?",
+              options: ["much", "many", "few", "a few"],
+              ans: 0,
+              exp: "'Money' is uncountable, so we use 'much' in questions."
+            },
+            {
+              q: "There are _____ students waiting outside the classroom.",
+              options: ["many", "much", "little", "a little"],
+              ans: 0,
+              exp: "'Students' is a plural countable noun, which pairs with 'many'."
+            }
+          ],
+          2: [
+            {
+              q: "Select the option with a POSITIVE meaning: 'We still have _____ time before the train leaves, so let's grab coffee.'",
+              options: ["a little", "little", "few", "a few"],
+              ans: 0,
+              exp: "'Time' is uncountable, and 'a little' means 'some/enough' (positive), whereas 'little' means 'almost none'."
+            }
+          ],
+          3: [
+            {
+              q: "Which sentence demonstrates accurate nuanced quantifier usage in formal writing?",
+              options: [
+                "Few researchers dispute the findings, though little funding remains for replication.",
+                "Little researchers dispute the findings, though few funding remains for replication.",
+                "A few funding remains for replication, despite little researchers disputing it.",
+                "Many funding remains for replication."
+              ],
+              ans: 0,
+              exp: "'Few' pairs with plural countable 'researchers' (almost none), while 'little' pairs with uncountable 'funding'."
+            }
+          ]
+        }
+      },
+      {
+        topicId: 6,
+        topicName: "Topic 6: Subject-Verb Agreement",
+        levels: {
+          1: [
+            {
+              q: "The information in this book _____ very useful.",
+              options: ["is", "are", "were", "have"],
+              ans: 0,
+              exp: "Uncountable nouns like 'information' always take a singular verb ('is')."
+            },
+            {
+              q: "The students in my morning class _____ very hardworking.",
+              options: ["are", "is", "was", "has"],
+              ans: 0,
+              exp: "'Students' is plural countable, requiring the plural verb 'are'."
+            }
+          ],
+          2: [
+            {
+              q: "Choose the grammatically correct sentence:",
+              options: [
+                "The news about the tuition freeze is encouraging.",
+                "The news about the tuition freeze are encouraging.",
+                "The laboratory equipment were calibrated yesterday.",
+                "Her advice have been extremely helpful."
+              ],
+              ans: 0,
+              exp: "Even though 'news' ends in '-s', it is an uncountable noun requiring a singular verb ('is')."
+            }
+          ],
+          3: [
+            {
+              q: "Identify the sentence with flawless subject-verb agreement:",
+              options: [
+                "The literature on renewable energy storage is expanding rapidly.",
+                "The literature on renewable energy storage are expanding rapidly.",
+                "Extensive data from the clinical trials was analyzed, and the evidence point to recovery.",
+                "The baggage belonging to the delegates were inspected."
+              ],
+              ans: 0,
+              exp: "'Literature' (referring to a body of scholarly work) is uncountable and takes the singular verb 'is'."
+            }
+          ]
+        }
+      },
+      {
+        topicId: 7,
+        topicName: "Topic 7: Dual-Meaning Nouns",
+        levels: {
+          1: [
+            {
+              q: "In which sentence is 'chicken' used as a COUNTABLE noun?",
+              options: [
+                "There are five chickens in the backyard.",
+                "I ate chicken for lunch today.",
+                "Would you like some chicken soup?",
+                "Chicken is my favorite meat."
+              ],
+              ans: 0,
+              exp: "When referring to live animals, 'chicken' is countable ('five chickens'). As food/meat, it is uncountable."
+            }
+          ],
+          2: [
+            {
+              q: "What does 'papers' mean in 'Professor Kim published two papers this year'?",
+              options: [
+                "Two academic research articles (countable)",
+                "Sheets of blank writing material (uncountable)",
+                "A lot of homework",
+                "Boxes of stationery"
+              ],
+              ans: 0,
+              exp: "While 'paper' (material) is uncountable, 'a paper / papers' (countable) refers to essays or scholarly articles."
+            }
+          ],
+          3: [
+            {
+              q: "Which sentence correctly contrasts uncountable and countable meanings of 'experience' and 'work'?",
+              options: [
+                "She has extensive experience in museum curation and has cataloged several works by Rembrandt.",
+                "She has many experiences in museum curation and has cataloged much work by Rembrandt.",
+                "She has an extensive experience in curation and several work by Rembrandt.",
+                "She has extensive experiences in curation and several works by Rembrandt."
+              ],
+              ans: 0,
+              exp: "'Experience' (professional background) is uncountable; 'works' (artistic creations) is countable."
+            }
+          ]
+        }
+      },
+      {
+        topicId: 8,
+        topicName: "Topic 8: Articles (A, An, The, Zero Article)",
+        levels: {
+          1: [
+            {
+              q: "Choose the correct article: 'She is _____ honest person.'",
+              options: ["an", "a", "two", "many"],
+              ans: 0,
+              exp: "Because the 'h' in 'honest' is silent, the word begins with a vowel sound (/ɒ/), requiring 'an'."
+            },
+            {
+              q: "He studies at _____ university in Georgia.",
+              options: ["a", "an", "many", "few"],
+              ans: 0,
+              exp: "'University' starts with a consonant /j/ ('you') sound, so it takes 'a', not 'an'."
+            }
+          ],
+          2: [
+            {
+              q: "Compare general vs. specific meaning: '_____ water is essential for life, but _____ water in that pitcher is warm.'",
+              options: ["(No article) / the", "The / (no article)", "A / the", "The / a"],
+              ans: 0,
+              exp: "Use no article when speaking about water in general; use 'the' for specific water ('in that pitcher')."
+            }
+          ],
+          3: [
+            {
+              q: "Select the sentence that applies article rules accurately in academic English:",
+              options: [
+                "Access to higher education drives economic mobility, yet the education offered in underfunded districts often lacks resources.",
+                "The access to a higher education drives an economic mobility.",
+                "An access to higher education drives economic mobility, yet education offered in underfunded districts lacks resources.",
+                "Access to the higher education drives the economic mobility."
+              ],
+              ans: 0,
+              exp: "General abstract concepts ('access', 'education', 'mobility') take zero article; a specific defined instance ('the education offered in...') takes 'the'."
+            }
+          ]
+        }
+      },
+      {
+        topicId: 9,
+        topicName: "Topic 9: Common ESL Mistakes",
+        levels: {
+          1: [
+            {
+              q: "Fix the mistake: 'I have three homeworks to finish tonight.'",
+              options: [
+                "I have three homework assignments to finish tonight.",
+                "I have three homework to finish tonight.",
+                "I have many homeworks to finish tonight.",
+                "I have a homework to finish tonight."
+              ],
+              ans: 0,
+              exp: "'Homework' is uncountable. To count individual tasks, say 'three homework assignments'."
+            }
+          ],
+          2: [
+            {
+              q: "Which sentence is completely free of ESL noun-quantifier errors?",
+              options: [
+                "He gave me two pieces of useful information.",
+                "He gave me two useful informations.",
+                "She has much friends at college.",
+                "I bought a fresh bread at the bakery."
+              ],
+              ans: 0,
+              exp: "'Information' is uncountable and requires a unit like 'pieces of' when counted."
+            }
+          ],
+          3: [
+            {
+              q: "Identify the sentence that corrects all errors in 'We need a new equipment and many feedbacks before finalizing the design.'",
+              options: [
+                "We need new equipment and substantial feedback before finalizing the design.",
+                "We need new equipments and a great deal of feedbacks before finalizing the design.",
+                "We need a piece of new equipment and many feedback before finalizing the design.",
+                "We need new equipment and several feedbacks before finalizing the design."
+              ],
+              ans: 0,
+              exp: "Both 'equipment' and 'feedback' are uncountable; neither takes 'a/an', 'many', or plural '-s'."
+            }
+          ]
+        }
+      },
+      {
+        topicId: 10,
+        topicName: "Topic 10: Advanced Counting Expressions",
+        levels: {
+          1: [
+            {
+              q: "Complete the collocation: 'Please hand me a _____ of paper.'",
+              options: ["sheet", "loaf", "bar", "drop"],
+              ans: 0,
+              exp: "Paper is counted in 'sheets' ('a sheet of paper')."
+            },
+            {
+              q: "She ate a _____ of chocolate after dinner.",
+              options: ["bar", "grain", "sheet", "drop"],
+              ans: 0,
+              exp: "Chocolate is typically measured as 'a bar of chocolate'."
+            }
+          ],
+          2: [
+            {
+              q: "Choose the most natural partitive pair: 'Not a single _____ of rice was wasted, and every _____ of advice was appreciated.'",
+              options: ["grain / piece", "piece / grain", "drop / slice", "bar / sheet"],
+              ans: 0,
+              exp: "'A grain of rice' and 'a piece of advice' are standard English partitive collocations."
+            }
+          ],
+          3: [
+            {
+              q: "Which formal expression best fits academic reporting: 'The sensor detected a minute _____ of oil in the water sample.'",
+              options: ["trace / quantity", "loaf", "sheet", "bar"],
+              ans: 0,
+              exp: "'A trace of' or 'a quantity of' is the standard scientific collocation for measuring liquids/substances."
+            }
+          ]
+        }
+      },
+      {
+        topicId: 11,
+        topicName: "Topic 11: Abstract & Academic Uncountables",
+        levels: {
+          1: [
+            {
+              q: "Which word is an academic uncountable noun?",
+              options: ["knowledge", "experiment", "student", "textbook"],
+              ans: 0,
+              exp: "'Knowledge' is an uncountable abstract noun (we never say 'knowledges')."
+            }
+          ],
+          2: [
+            {
+              q: "Choose the correct academic phrasing:",
+              options: [
+                "The research has made significant progress.",
+                "The researches have made significant progresses.",
+                "The research has made many progress.",
+                "A research has made significant progresses."
+              ],
+              ans: 0,
+              exp: "Both 'research' and 'progress' are uncountable in standard academic English."
+            }
+          ],
+          3: [
+            {
+              q: "Select the sentence that meets university-level editorial standards:",
+              options: [
+                "Although employment in the sector has grown, access to affordable housing remains limited.",
+                "Although employments in the sector have grown, accesses to affordable housings remain limited.",
+                "Although an employment in the sector has grown, many access to housing remains limited.",
+                "Although employments has grown, access to housings remain limited."
+              ],
+              ans: 0,
+              exp: "'Employment', 'access', and 'housing' are uncountable academic nouns taking singular verbs."
+            }
+          ]
+        }
+      },
+      {
+        topicId: 12,
+        topicName: "Topic 12: Advanced Quantifier Distinctions",
+        levels: {
+          1: [
+            {
+              q: "Choose 'amount' or 'number': 'A large _____ of students attended the lecture.'",
+              options: ["number", "amount", "much", "little"],
+              ans: 0,
+              exp: "Use 'number' with plural countable nouns ('students') and 'amount' with uncountable nouns."
+            }
+          ],
+          2: [
+            {
+              q: "Complete the sentence: 'The study required a large _____ of data and a large _____ of participants.'",
+              options: ["amount / number", "number / amount", "many / much", "few / little"],
+              ans: 0,
+              exp: "'Data' (treated here as mass uncountable) takes 'amount'; countable 'participants' takes 'number'."
+            }
+          ],
+          3: [
+            {
+              q: "Master the 'A number of' vs. 'The number of' rule: 'A number of variables _____ uncontrolled, yet the number of valid trials _____ sufficient.'",
+              options: ["were / was", "was / were", "was / was", "were / were"],
+              ans: 0,
+              exp: "'A number of + plural noun' means 'several' (plural verb 'were'); 'The number of + plural noun' refers to one single statistic (singular verb 'was')."
+            }
+          ]
+        }
+      },
+      {
+        topicId: 13,
+        topicName: "Topic 13: Collective Category Nouns & Word Pairs",
+        levels: {
+          1: [
+            {
+              q: "Which word refers to writing materials such as paper, envelopes, and pens?",
+              options: ["stationery", "stationary", "furniture", "cutlery"],
+              ans: 0,
+              exp: "'Stationery' (with an 'e') is an uncountable noun meaning writing supplies; 'stationary' (with an 'a') is an adjective meaning not moving."
+            }
+          ],
+          2: [
+            {
+              q: "Choose the correct pair: 'My professor _____ me to revise my draft, and that _____ improved my grade.'",
+              options: ["advised / advice", "adviced / advise", "advice / advised", "advise / advices"],
+              ans: 0,
+              exp: "'Advise' (with an 's') is the verb; 'advice' (with a 'c') is the uncountable noun."
+            }
+          ],
+          3: [
+            {
+              q: "Identify the sentence that correctly uses both category nouns and commonly confused pairs:",
+              options: [
+                "The lab's machinery remained stationary during calibration, and the technician logged the news in a local newspaper.",
+                "The lab's machineries remained stationery during calibration, and the technician logged the news in local newspaper.",
+                "The lab's machinery remained stationery, and the news were published in a newspaper.",
+                "The lab's machineries remained stationary, and the technician read two news."
+              ],
+              ans: 0,
+              exp: "'Machinery' is uncountable (singular verb), 'stationary' means motionless, 'news' is uncountable, and 'newspaper' is countable."
+            }
+          ]
+        }
+      }
+    ];
+
+    // State Management
+    const MAX_QUIZZES = 10;
+    let currentQuizNumber = 1;
+    let quizHistory = []; // Stores { quizNum, score, total }
+    // Track difficulty level (1, 2, or 3) per topicId (1..13)
+    let topicDifficulties = {};
+    // Track which question index was used per topic/level to minimize repeats
+    let usedQuestionIndices = {};
+    let currentQuestions = [];
+    let isCurrentQuizGraded = false;
+
+    function initState() {
+      currentQuizNumber = 1;
+      quizHistory = [];
+      topicDifficulties = {};
+      usedQuestionIndices = {};
+      for (let i = 1; i <= 13; i++) {
+        topicDifficulties[i] = 1; // Start every topic at Beginner (Level 1)
+      }
+      document.getElementById("finalSummary").style.display = "none";
+      updateDashboard();
+      renderQuiz();
+    }
+
+    function getDifficultyMeta(level) {
+      if (level === 1) return { label: "Level 1: Beginner", cls: "diff-1" };
+      if (level === 2) return { label: "Level 2: Intermediate", cls: "diff-2" };
+      return { label: "Level 3: College-Ready", cls: "diff-3" };
+    }
+
+    function pickQuestionForTopic(topicObj, level) {
+      const pool = topicObj.levels[level] || topicObj.levels[1];
+      const key = `${topicObj.topicId}-${level}`;
+      if (!usedQuestionIndices[key]) usedQuestionIndices[key] = [];
+
+      // Find unused indices
+      let available = pool.map((_, idx) => idx).filter(idx => !usedQuestionIndices[key].includes(idx));
+      if (available.length === 0) {
+        usedQuestionIndices[key] = [];
+        available = pool.map((_, idx) => idx);
+      }
+
+      const chosenIdx = available[Math.floor(Math.random() * available.length)];
+      usedQuestionIndices[key].push(chosenIdx);
+
+      // Shuffle options while preserving the correct answer text
+      const rawQ = pool[chosenIdx];
+      const correctText = rawQ.options[rawQ.ans];
+      const shuffledOptions = [...rawQ.options].sort(() => Math.random() - 0.5);
+      const newAnsIndex = shuffledOptions.indexOf(correctText);
+
+      return {
+        topicId: topicObj.topicId,
+        topicName: topicObj.topicName,
+        level: level,
+        q: rawQ.q,
+        options: shuffledOptions,
+        ans: newAnsIndex,
+        exp: rawQ.exp
+      };
+    }
+
+    function renderQuiz() {
+      isCurrentQuizGraded = false;
+      const form = document.getElementById("quizForm");
+      form.innerHTML = "";
+      currentQuestions = [];
+
+      document.getElementById("submitBtn").disabled = false;
+      document.getElementById("nextQuizBtn").style.display = "none";
+
+      QUESTION_BANK.forEach((topicObj, index) => {
+        const level = topicDifficulties[topicObj.topicId];
+        const qData = pickQuestionForTopic(topicObj, level);
+        currentQuestions.push(qData);
+
+        const diffMeta = getDifficultyMeta(level);
+        const card = document.createElement("div");
+        card.className = "question-card";
+        card.id = `q-card-${index}`;
+
+        let optionsHtml = "";
+        qData.options.forEach((optText, optIdx) => {
+          optionsHtml += `
+            <label class="option-label">
+              <input type="radio" name="q_${index}" value="${optIdx}" />
+              <span>${optText}</span>
+            </label>
+          `;
+        });
+
+        card.innerHTML = `
+          <div class="q-header">
+            <span class="topic-label">${qData.topicName}</span>
+            <span class="diff-badge ${diffMeta.cls}">${diffMeta.label}</span>
+          </div>
+          <div class="q-prompt">${index + 1}. ${qData.q}</div>
+          <div class="options-grid">${optionsHtml}</div>
+          <div class="explanation" id="exp-${index}"></div>
+        `;
+        form.appendChild(card);
+      });
+    }
+
+    function gradeCurrentQuiz() {
+      if (isCurrentQuizGraded) return;
+
+      // Verify all 13 questions have an answer selected
+      for (let i = 0; i < currentQuestions.length; i++) {
+        const selected = document.querySelector(`input[name="q_${i}"]:checked`);
+        if (!selected) {
+          alert(`Please answer Question ${i + 1} (${currentQuestions[i].topicName}) before submitting.`);
+          document.getElementById(`q-card-${i}`).scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
+      }
+
+      isCurrentQuizGraded = true;
+      let score = 0;
+
+      currentQuestions.forEach((qData, i) => {
+        const selectedVal = parseInt(document.querySelector(`input[name="q_${i}"]:checked`).value, 10);
+        const card = document.getElementById(`q-card-${i}`);
+        const expBox = document.getElementById(`exp-${i}`);
+
+        // Disable radio inputs after grading
+        card.querySelectorAll("input[type='radio']").forEach(inp => inp.disabled = true);
+
+        if (selectedVal === qData.ans) {
+          score++;
+          card.classList.add("correct-card");
+          expBox.className = "explanation show ok";
+
+          // Increase difficulty for this topic on the next quiz (max Level 3)
+          let levelUpMsg = "";
+          if (topicDifficulties[qData.topicId] < 3) {
+            topicDifficulties[qData.topicId]++;
+            const nextMeta = getDifficultyMeta(topicDifficulties[qData.topicId]);
+            levelUpMsg = ` ⬆️ <strong>Level Up!</strong> Next quiz will feature <em>${nextMeta.label}</em> for this topic.`;
+          } else {
+            levelUpMsg = ` 🏆 <strong>Max College-Ready Level Reached!</strong>`;
+          }
+
+          expBox.innerHTML = `✅ <strong>Correct!</strong> ${qData.exp}${levelUpMsg}`;
+        } else {
+          card.classList.add("wrong-card");
+          expBox.className = "explanation show err";
+          const rightAnswerText = qData.options[qData.ans];
+          expBox.innerHTML = `❌ <strong>Incorrect.</strong> Correct answer: <strong>${rightAnswerText}</strong>. ${qData.exp} <em>(Difficulty stays at Level ${qData.level} next quiz for extra practice.)</em>`;
+        }
+      });
+
+      quizHistory.push({
+        quizNum: currentQuizNumber,
+        score: score,
+        total: currentQuestions.length
+      });
+
+      updateDashboard(score);
+      document.getElementById("submitBtn").disabled = true;
+
+      if (currentQuizNumber < MAX_QUIZZES) {
+        const nextBtn = document.getElementById("nextQuizBtn");
+        nextBtn.style.display = "inline-block";
+        nextBtn.textContent = `Start Quiz ${currentQuizNumber + 1} of ${MAX_QUIZZES} →`;
+      } else {
+        showFinalSummary();
+      }
+    }
+
+    function loadNextQuiz() {
+      if (currentQuizNumber >= MAX_QUIZZES) return;
+      currentQuizNumber++;
+      updateDashboard();
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateDashboard(lastScore = null) {
+      document.getElementById("quizCounterBadge").textContent = `Adaptive Quiz ${currentQuizNumber} of ${MAX_QUIZZES}`;
+      document.getElementById("statQuizNum").textContent = `${currentQuizNumber} / ${MAX_QUIZZES}`;
+
+      if (lastScore !== null) {
+        document.getElementById("statLastScore").textContent = `${lastScore} / 13 (${Math.round((lastScore / 13) * 100)}%)`;
+      } else if (quizHistory.length === 0) {
+        document.getElementById("statLastScore").textContent = "—";
+      }
+
+      const collegeCount = Object.values(topicDifficulties).filter(lvl => lvl === 3).length;
+      document.getElementById("statMastered").textContent = `${collegeCount} / 13`;
+
+      const pct = (currentQuizNumber / MAX_QUIZZES) * 100;
+      document.getElementById("progressBar").style.width = `${pct}%`;
+    }
+
+    function showFinalSummary() {
+      const summaryBox = document.getElementById("finalSummary");
+      const list = document.getElementById("historyList");
+      list.innerHTML = "";
+
+      quizHistory.forEach(item => {
+        const li = document.createElement("li");
+        li.innerHTML = `<span><strong>Quiz ${item.quizNum}</strong></span><span>${item.score} / ${item.total} (${Math.round((item.score / item.total) * 100)}%)</span>`;
+        list.appendChild(li);
+      });
+
+      summaryBox.style.display = "block";
+      summaryBox.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function resetAllProgress() {
+      initState();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Initialize Quiz 1 on page load
+    initState();
+  </script>
+</body>
+</html>
